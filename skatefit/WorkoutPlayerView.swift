@@ -102,13 +102,16 @@ struct WorkoutPlayerView: View {
         .simultaneousGesture(
             DragGesture(minimumDistance: 20)
                 .onEnded { value in
-                    let verticalDistance = value.translation.height
-                    let horizontalDistance = abs(value.translation.width)
-                    if verticalDistance > 100 && verticalDistance > horizontalDistance * 1.2 {
+                    if Self.shouldDismissOnDrag(translation: value.translation, showingExerciseDetails: showExerciseDetails) {
                         dismiss()
                     }
                 }
         )
+    }
+
+    static func shouldDismissOnDrag(translation: CGSize, showingExerciseDetails: Bool) -> Bool {
+        guard !showingExerciseDetails else { return false }
+        return translation.height > 100 && translation.height > abs(translation.width) * 1.2
     }
 
     private func sectionBadge(for section: String) -> some View {

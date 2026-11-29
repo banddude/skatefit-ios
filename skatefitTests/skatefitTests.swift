@@ -5,6 +5,7 @@
 //  Created by Mike Shaffer on 4/23/25.
 //
 
+import CoreGraphics
 import Testing
 @testable import skatefit
 
@@ -57,5 +58,11 @@ struct skatefitTests {
         #expect(WorkoutDifficulty.beginner.colorName == "mint")
         #expect(WorkoutDifficulty.intermediate.colorName == "blue")
         #expect(WorkoutDifficulty.advanced.colorName == "purple")
+    }
+
+    @Test func verticalDragDismissesOnlyWhenExerciseDetailsAreClosed() {
+        let drag = CGSize(width: 10, height: 150)
+        #expect(WorkoutPlayerView.shouldDismissOnDrag(translation: drag, showingExerciseDetails: false))
+        #expect(!WorkoutPlayerView.shouldDismissOnDrag(translation: drag, showingExerciseDetails: true))
     }
 }

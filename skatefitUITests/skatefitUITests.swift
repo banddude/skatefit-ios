@@ -47,6 +47,10 @@ final class skatefitUITests: XCTestCase {
         attachment.lifetime = .keepAlways
         add(attachment)
 
+        details.swipeDown()
+        XCTAssertTrue(details.exists)
+        XCTAssertTrue(firstTitle.exists)
+
         let closeButton = app.buttons["Close exercise details"]
         XCTAssertTrue(closeButton.waitForExistence(timeout: 2))
         closeButton.tap()
