@@ -1,90 +1,99 @@
 import SwiftUI
 
 struct WorkoutsView: View {
-    @EnvironmentObject var contentManager: ContentManager
+    @EnvironmentObject private var contentManager: ContentManager
+    @EnvironmentObject private var library: WorkoutLibrary
     @State private var showOnboarding = false
+    @State private var showFilters = false
+    @State private var filters = WorkoutFilter()
+    @State private var collection: Collection = .all
 
-    let columns = [GridItem(.adaptive(minimum: 300), spacing: 15)]
+    private enum Collection: String, CaseIterable, Identifiable {
+        case all = "All Workouts"
+        case favorites = "Favorites"
+
+        var id: String { rawValue }
+    }
+
+    private var visibleWorkouts: [WorkoutContainer] {
+        contentManager.workoutContainers.filter { workout in
+            filters.matches(workout)
+                && (collection == .all || library.isFavorite(workout.libraryID))
+        }
+    }
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 15) {
-                    // Header
-                    HStack {
-                        Text("Workouts")
-                            .font(.largeTitle)
-                            .fontWeight(.bold)
-                            .onLongPressGesture {
-                                // Debug: Clear all cache
-                                contentManager.clearCache()
-                            }
-                        
-                        Spacer()
-                        
-                        Button(action: {
-                            showOnboarding = true
-                        }) {
-                            Image(systemName: "lightbulb")
-                                .font(.system(size: 20))
-                                .foregroundColor(.secondary)
+                VStack(alignment: .leading, spacing: 16) {
+                    Picker("Workout collection", selection: $collection) {
+                        ForEach(Collection.allCases) { collection in
+                            Text(collection.rawValue).tag(collection)
                         }
                     }
-                    .padding(.horizontal)
-                    
-                    
-                    // Main Content Area
-                    if contentManager.workoutContainers.isEmpty {
-                        if contentManager.isInitializing {
-                            VStack(spacing: 8) {
-                                ProgressView()
-                                Text("Loading workouts from GitHub...")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .center)
-                            .padding(.vertical, 50)
-                        } else if let error = contentManager.initializationError {
-                            VStack(spacing: 12) {
-                                Image(systemName: "exclamationmark.triangle")
-                                    .font(.system(size: 32))
-                                    .foregroundColor(.orange)
-                                Text("Unable to load workouts")
-                                    .font(.headline)
-                                Text(error)
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                                    .multilineTextAlignment(.center)
-                                Button("Retry") {
-                                    Task {
-                                        await contentManager.initializeContent()
-                                    }
-                                }
-                                .buttonStyle(.borderedProminent)
-                            }
-                            .padding()
-                            .frame(maxWidth: .infinity, alignment: .center)
-                            .padding(.vertical, 50)
-                        } else {
-                            Text("No workouts available")
-                                .frame(maxWidth: .infinity, alignment: .center)
-                                .padding(.vertical, 50)
-                        }
-                    } else {
-                        // Workouts Grid - Show difficulty options from GitHub
-                        VStack(alignment: .leading, spacing: 20) {
-                            ForEach(contentManager.workoutContainers) { workout in
-                                WorkoutDifficultyCard(workout: workout)
-                            }
-                        }
-                        .padding(.horizontal)
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("workout-collection")
+
+                    if let message = library.recoveryMessage {
+                        Label(message, systemImage: "exclamationmark.triangle")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
-                    Spacer() // Push content to top
+
+                    HStack(spacing: 12) {
+                        SearchBar(text: $filters.query)
+
+                        Button {
+                            showFilters = true
+                        } label: {
+                            Label("Filters", systemImage: "line.3.horizontal.decrease.circle")
+                                .labelStyle(.iconOnly)
+                                .font(.title2)
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        .accessibilityLabel("Filter workouts")
+                        .accessibilityValue("\(filters.bodyParts.count) body parts, \(filters.trainingGoals.count) training goals selected")
+                        .accessibilityIdentifier("workout-filters")
+                    }
+
+                    if filters.hasActiveFilters {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text("\(visibleWorkouts.count) matching workouts")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Button("Clear Filters") {
+                                filters = WorkoutFilter()
+                            }
+                            .font(.subheadline)
+                            .accessibilityIdentifier("clear-workout-filters")
+                        }
+                    }
+
+                    workoutContent
                 }
-                .padding(.vertical)
+                .padding()
             }
+            .navigationTitle("Workouts")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    NavigationLink {
+                        WorkoutPlaylistsView()
+                    } label: {
+                        Label("Playlists", systemImage: "text.badge.plus")
+                    }
+                    .accessibilityIdentifier("workout-playlists")
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        showOnboarding = true
+                    } label: {
+                        Label("Workout guide", systemImage: "lightbulb")
+                    }
+                }
+            }
+            .background(Color(.systemGroupedBackground))
             .refreshable {
-                // Start refresh in a detached task to prevent cancellation from UI gestures
                 await withCheckedContinuation { continuation in
                     Task.detached {
                         await contentManager.refreshContent()
@@ -92,16 +101,77 @@ struct WorkoutsView: View {
                     }
                 }
             }
-            .navigationBarHidden(true)
-            .background(Color(.systemGroupedBackground))
-            .onTapGesture {
-                 // Dismiss keyboard on tap outside
-                 hideKeyboard()
-             }
+            .scrollDismissesKeyboard(.interactively)
+            .sheet(isPresented: $showFilters) {
+                WorkoutFiltersView(filters: $filters)
+            }
             .fullScreenCover(isPresented: $showOnboarding) {
                 OnboardingView()
             }
         }
+    }
+
+    @ViewBuilder
+    private var workoutContent: some View {
+        if contentManager.workoutContainers.isEmpty {
+            if contentManager.isInitializing {
+                VStack(spacing: 8) {
+                    ProgressView()
+                    Text("Loading workouts…")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 50)
+            } else if let error = contentManager.initializationError {
+                VStack(spacing: 12) {
+                    Image(systemName: "exclamationmark.triangle")
+                        .font(.largeTitle)
+                        .foregroundStyle(.orange)
+                    Text("Unable to load workouts")
+                        .font(.headline)
+                    Text(error)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    Button("Retry") {
+                        Task { await contentManager.initializeContent() }
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 50)
+            } else {
+                emptyState(title: "No workouts available", message: "Pull down to refresh the workout catalog.", icon: "figure.skating")
+            }
+        } else if visibleWorkouts.isEmpty {
+            if collection == .favorites && !filters.hasActiveFilters {
+                emptyState(title: "No favorites yet", message: "Tap the heart on a workout to keep it here.", icon: "heart")
+            } else {
+                emptyState(title: "No matching workouts", message: "Try a different search or clear your filters.", icon: "magnifyingglass")
+            }
+        } else {
+            LazyVStack(alignment: .leading, spacing: 20) {
+                ForEach(visibleWorkouts) { workout in
+                    WorkoutDifficultyCard(workout: workout)
+                }
+            }
+        }
+    }
+
+    private func emptyState(title: String, message: String, icon: String) -> some View {
+        VStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.largeTitle)
+                .foregroundStyle(.secondary)
+            Text(title)
+                .font(.headline)
+            Text(message)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 50)
     }
 }
 
@@ -117,6 +187,7 @@ struct SearchBar: View {
             TextField("Search workouts...", text: $text)
                  .autocorrectionDisabled(true)
                  .textInputAutocapitalization(.never)
+                 .accessibilityIdentifier("workout-search")
              if !text.isEmpty {
                  Button {
                      text = ""
@@ -124,6 +195,7 @@ struct SearchBar: View {
                      Image(systemName: "xmark.circle.fill")
                          .foregroundColor(.secondary)
                  }
+                 .accessibilityLabel("Clear search")
              }
         }
         .padding(8)
@@ -429,6 +501,8 @@ struct WorkoutSectionBadge: View {
 // MARK: - Workout Difficulty Card
 struct WorkoutDifficultyCard: View {
     let workout: WorkoutContainer
+    @EnvironmentObject private var library: WorkoutLibrary
+    @State private var showPlaylistPicker = false
 
     private var exerciseCount: Int {
         workout.exercises.count
@@ -439,7 +513,7 @@ struct WorkoutDifficultyCard: View {
         let mainCount = workout.exercises.filter { $0.section == "Main" }.count
         let cooldownCount = workout.exercises.filter { $0.section == "Cool-down" }.count
         let totalMinutes = (warmupCount * 2) + (mainCount * 3) + (cooldownCount * 2)
-        return "\(totalMinutes - 5)-\(totalMinutes + 5) mins"
+        return "\(max(1, totalMinutes - 5))-\(max(1, totalMinutes + 5)) mins"
     }
 
     var body: some View {
@@ -474,6 +548,32 @@ struct WorkoutDifficultyCard: View {
                     .accessibilityElement(children: .combine)
             }
 
+            HStack {
+                Button {
+                    library.toggleFavorite(workout.libraryID)
+                } label: {
+                    Label(
+                        library.isFavorite(workout.libraryID) ? "Favorited" : "Favorite",
+                        systemImage: library.isFavorite(workout.libraryID) ? "heart.fill" : "heart"
+                    )
+                }
+                .accessibilityLabel(library.isFavorite(workout.libraryID) ? "Remove \(workout.name) from favorites" : "Add \(workout.name) to favorites")
+                .accessibilityIdentifier("favorite-\(workout.libraryID)")
+
+                Spacer()
+
+                Button {
+                    showPlaylistPicker = true
+                } label: {
+                    Label("Add to Playlist", systemImage: "text.badge.plus")
+                }
+                .accessibilityLabel("Add \(workout.name) to a playlist")
+                .accessibilityIdentifier("playlist-add-\(workout.libraryID)")
+            }
+            .font(.subheadline)
+            .buttonStyle(.borderless)
+            .frame(minHeight: 44)
+
             HStack(spacing: 8) {
                 ForEach(WorkoutDifficulty.allCases, id: \.self) { difficulty in
                     NavigationLink(destination: WorkoutDetailView(
@@ -505,6 +605,9 @@ struct WorkoutDifficultyCard: View {
             RoundedRectangle(cornerRadius: 16)
                 .stroke(workout.workoutColor.opacity(0.28), lineWidth: 1)
         )
+        .sheet(isPresented: $showPlaylistPicker) {
+            AddWorkoutToPlaylistView(workout: workout)
+        }
     }
 
     private func getDifficultyDetails(_ difficulty: WorkoutDifficulty) -> String {
@@ -586,4 +689,4 @@ struct DifficultyTipRow: View {
 
 #Preview {
     WorkoutsView()
-} 
+}

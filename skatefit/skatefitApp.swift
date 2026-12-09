@@ -12,13 +12,29 @@ struct skatefitApp: App {
     @StateObject private var themeManager = ThemeManager()
     @StateObject private var onboardingManager = OnboardingManager.shared
     @StateObject private var contentManager = ContentManager.shared
+    @StateObject private var workoutLibrary: WorkoutLibrary
     @State private var isShowingSplash = true
     @State private var showOnboarding = false
+
+    init() {
+#if DEBUG
+        _workoutLibrary = StateObject(wrappedValue: WorkoutLibrary(userDefaults: WorkoutLibraryUITestSupport.userDefaults))
+#else
+        _workoutLibrary = StateObject(wrappedValue: WorkoutLibrary())
+#endif
+    }
 
     var body: some Scene {
         WindowGroup {
 #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("-UITestExercisePlayer") || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
+            if WorkoutLibraryUITestSupport.isEnabled {
+                MainTabView()
+                    .environmentObject(contentManager)
+                    .environmentObject(workoutLibrary)
+                    .onAppear {
+                        contentManager.workoutContainers = WorkoutLibraryUITestSupport.workouts
+                    }
+            } else if ProcessInfo.processInfo.arguments.contains("-UITestExercisePlayer") || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
                 WorkoutPlayerView(
                     workoutName: "UI Test Workout",
                     difficulty: .intermediate,
@@ -61,6 +77,7 @@ struct skatefitApp: App {
             MainTabView()
                 .environmentObject(themeManager)
                 .environmentObject(contentManager)
+                .environmentObject(workoutLibrary)
                 .preferredColorScheme(themeManager.colorScheme)
                 .fullScreenCover(isPresented: $showOnboarding) {
                     OnboardingView()
