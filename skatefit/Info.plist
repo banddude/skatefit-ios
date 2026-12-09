@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Save a workout session you choose to Apple Health using its recorded active time and activity type. SkateFit does not add estimated calories or heart rate.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>SkateFit does not request to read your Health data. Workout export only asks for permission to save workouts you select.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>

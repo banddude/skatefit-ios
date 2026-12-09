@@ -2,41 +2,121 @@ import SwiftUI
 import AVFoundation
 import AVKit
 
+@MainActor
 final class ExercisePlaybackController: ObservableObject {
-    let player: AVPlayer?
+    @Published private(set) var player: AVPlayer?
+    @Published private(set) var isLoading = false
+    @Published private(set) var errorMessage: String?
+    private var loadGeneration = 0
+    private var statusObservation: NSKeyValueObservation?
+    private var reloadRequested = false
+    private var playbackAllowed = true
 
     init(videoURL: URL?) {
-        player = videoURL.map { AVPlayer(url: $0) }
+        if let videoURL { installPlayer(url: videoURL) }
+    }
+
+    func loadVideo(named filename: String, loader: ((String) async -> URL?)? = nil) async {
+        guard player == nil, !isLoading else { return }
+        loadGeneration += 1
+        let generation = loadGeneration
+        isLoading = true
+        errorMessage = nil
+        do {
+            let url: URL?
+            if let loader { url = await loader(filename) }
+            else if reloadRequested { url = try await VideoService.shared.retryVideo(for: filename) }
+            else { url = try await VideoService.shared.loadVideo(for: filename) }
+            guard generation == loadGeneration else { return }
+            isLoading = false
+            reloadRequested = false
+            guard !Task.isCancelled else { return }
+            if let url { installPlayer(url: url) }
+            else { errorMessage = "The video could not be loaded. The exercise instructions are still available." }
+        } catch {
+            guard generation == loadGeneration else { return }
+            isLoading = false
+            guard !Task.isCancelled else { return }
+            errorMessage = "The video could not be loaded. \(error.localizedDescription) The exercise instructions are still available."
+        }
+    }
+
+    func stopLoading() {
+        loadGeneration += 1
+        isLoading = false
+        playbackAllowed = false
+        player?.pause()
+    }
+
+    func allowPlayback() { playbackAllowed = true }
+
+    func retry() {
+        stopLoading()
+        player = nil
+        statusObservation = nil
+        errorMessage = nil
+        reloadRequested = true
+    }
+
+    private func installPlayer(url: URL) {
+        let item = AVPlayerItem(url: url)
+        player = AVPlayer(playerItem: item)
+        statusObservation = item.observe(\.status, options: [.new]) { [weak self] item, _ in
+            guard item.status == .failed else { return }
+            Task { @MainActor [weak self] in
+                guard self?.player?.currentItem === item else { return }
+                self?.player?.pause()
+                self?.errorMessage = "This video could not be played. You can retry or continue with the instructions."
+            }
+        }
     }
 
     func restart(completion: @escaping (Bool) -> Void = { _ in }) {
         guard let player else { completion(false); return }
 
-        player.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero) { finished in
-            if finished { player.play() }
-            completion(finished)
+        player.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] finished in
+            Task { @MainActor in
+                if finished, self?.playbackAllowed == true, self?.player === player { player.play() }
+                completion(finished)
+            }
         }
     }
 }
 
+@MainActor
 struct WorkoutPlayerView: View {
     let workoutName: String
     let difficulty: WorkoutDifficulty
     let exercises: [WorkoutExercise]
     let startingIndex: Int
     var videoURLOverride: URL? = nil
+    let recordSession: Bool
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @State private var currentExerciseIndex: Int
     @State private var showExerciseDetails = false
+    @State private var showFinishConfirmation = false
+    @State private var showDiscardConfirmation = false
+    @State private var saveError: String?
+    @StateObject private var session: WorkoutSessionRecorder
 
-    init(workoutName: String, difficulty: WorkoutDifficulty, exercises: [WorkoutExercise], startingIndex: Int, videoURLOverride: URL? = nil) {
+    init(workoutName: String, difficulty: WorkoutDifficulty, exercises: [WorkoutExercise], startingIndex: Int, videoURLOverride: URL? = nil, workoutID: String? = nil, recordSession: Bool = false) {
         self.workoutName = workoutName
         self.difficulty = difficulty
         self.exercises = exercises
         self.startingIndex = startingIndex
         self.videoURLOverride = videoURLOverride
-        self.currentExerciseIndex = startingIndex
+        self.recordSession = recordSession
+        self.currentExerciseIndex = max(0, min(startingIndex, exercises.count - 1))
+        let fallbackID = "name:" + workoutName.precomposedStringWithCanonicalMapping
+            .split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+            .lowercased(with: Locale(identifier: "en_US_POSIX"))
+        self._session = StateObject(wrappedValue: WorkoutSessionRecorder(
+            workoutID: workoutID ?? fallbackID,
+            workoutName: workoutName,
+            difficulty: difficulty
+        ))
     }
 
     var body: some View {
@@ -49,7 +129,10 @@ struct WorkoutPlayerView: View {
                         index: index,
                         total: exercises.count,
                         showExerciseDetails: $showExerciseDetails,
-                        videoURLOverride: videoURLOverride
+                        videoURLOverride: videoURLOverride,
+                        isActive: index == currentExerciseIndex && scenePhase == .active && !showExerciseDetails && !showFinishConfirmation && !showDiscardConfirmation,
+                        automaticallyPlays: !recordSession || session.state == .running,
+                        sessionControlsPresent: recordSession
                     )
                     .tag(index)
                 }
@@ -65,21 +148,26 @@ struct WorkoutPlayerView: View {
 
                     Spacer()
 
-                    Text(workoutName)
-                        .font(.headline)
-                        .fontWeight(.semibold)
-                        .foregroundColor(.white)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                    VStack(spacing: 3) {
+                        Text(workoutName)
+                            .font(.headline)
+                            .fontWeight(.semibold)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                        if !recordSession {
+                            Text("Exercise Preview · Not recording")
+                                .font(.caption2)
+                        }
+                    }
+                    .foregroundColor(.white)
 
                     Spacer()
 
-                    Button("Done") {
-                        dismiss()
-                    }
+                    Button(recordSession ? "Finish" : "Done") { finishOrDismiss() }
                     .font(.body)
                     .foregroundColor(.white)
-                    .accessibilityHint("Closes the workout player")
+                    .accessibilityHint(recordSession ? "Review and confirm your active workout time" : "Closes the workout preview")
+                    .accessibilityIdentifier("finish-workout")
                 }
                 .padding(.horizontal)
                 .padding(.top, 50)
@@ -92,6 +180,8 @@ struct WorkoutPlayerView: View {
                     )
                 )
 
+                if recordSession { sessionControls }
+
                 Spacer()
             }
 
@@ -103,13 +193,119 @@ struct WorkoutPlayerView: View {
             DragGesture(minimumDistance: 20)
                 .onEnded { value in
                     if Self.shouldDismissOnDrag(translation: value.translation, showingExerciseDetails: showExerciseDetails) {
-                        dismiss()
+                        requestClose()
                     }
                 }
         )
+        .interactiveDismissDisabled(recordSession)
+        .onAppear {
+            if recordSession {
+                session.start()
+                if scenePhase != .active { session.pause() }
+            }
+        }
+        .onChange(of: scenePhase) { phase in
+            if phase != .active { session.pause() }
+        }
+        .onChange(of: showExerciseDetails) { showing in
+            if showing { session.pause() }
+        }
+        .onDisappear { session.pause() }
+        .sheet(isPresented: $showFinishConfirmation, onDismiss: {
+            if session.state == .finished { dismiss() }
+        }) { finishConfirmation }
+        .confirmationDialog("Discard this workout session?", isPresented: $showDiscardConfirmation, titleVisibility: .visible) {
+            Button("Discard Workout", role: .destructive) {
+                session.discard()
+                dismiss()
+            }
+            Button("Keep Workout Paused", role: .cancel) { }
+        } message: {
+            Text("The session has not been saved. Choose Finish if you want to keep your active time.")
+        }
     }
 
-    static func shouldDismissOnDrag(translation: CGSize, showingExerciseDetails: Bool) -> Bool {
+    private var sessionControls: some View {
+        HStack(spacing: 12) {
+            Button("Close") { requestClose() }
+                .accessibilityHint("Choose whether to discard the unsaved session")
+            Spacer(minLength: 8)
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                VStack(spacing: 2) {
+                    Text(WorkoutSessionRecord.durationText(seconds: session.activeSeconds))
+                        .font(.headline.monospacedDigit())
+                    Text(session.state == .running ? "Session time" : "Paused")
+                        .font(.caption)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("session-elapsed-time")
+            }
+            Spacer(minLength: 8)
+            Button(session.state == .running ? "Pause" : "Resume") {
+                if session.state == .running { session.pause() }
+                else { session.resume() }
+            }
+            .accessibilityIdentifier("pause-resume-session")
+        }
+        .foregroundStyle(.white)
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .background(.black.opacity(0.65))
+    }
+
+    private func finishOrDismiss() {
+        guard recordSession else { dismiss(); return }
+        session.prepareToFinish()
+        showFinishConfirmation = true
+    }
+
+    private func requestClose() {
+        guard recordSession else { dismiss(); return }
+        session.pause()
+        showDiscardConfirmation = true
+    }
+
+    private var finishConfirmation: some View {
+        NavigationStack {
+            Form {
+                Section("Workout") {
+                    Text(workoutName)
+                    LabeledContent("Active time", value: WorkoutSessionRecord.durationText(seconds: session.activeSeconds))
+                    Text("Save only if this reflects the activity you actually did. Browsing videos does not verify reps or completion of every exercise. Pauses and time outside the app are excluded.")
+                        .foregroundStyle(.secondary)
+                }
+                Section {
+                    Button("Save Workout") {
+                        do {
+                            try WorkoutSessionHistory.shared.save(session.recordForConfirmation())
+                            session.markSaved()
+                            showFinishConfirmation = false
+                        } catch { saveError = error.localizedDescription }
+                    }
+                    .disabled(session.activeSeconds < 1)
+                    .accessibilityIdentifier("confirm-save-workout")
+                    Text("Save Workout keeps this session in Workout History on this device. You can then choose to export it to Apple Health from History.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .navigationTitle("Save Workout")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { showFinishConfirmation = false }
+                }
+            }
+            .alert("Workout Could Not Be Saved", isPresented: Binding(
+                get: { saveError != nil },
+                set: { if !$0 { saveError = nil } }
+            )) {
+                Button("OK", role: .cancel) { saveError = nil }
+            } message: { Text(saveError ?? "") }
+        }
+    }
+
+    nonisolated static func shouldDismissOnDrag(translation: CGSize, showingExerciseDetails: Bool) -> Bool {
         guard !showingExerciseDetails else { return false }
         return translation.height > 100 && translation.height > abs(translation.width) * 1.2
     }
@@ -228,6 +424,19 @@ struct WorkoutPlayerView: View {
                                 }
                             }
                         }
+
+                        if let equipment = exercise.equipment, !equipment.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            guideSection("Equipment", text: equipment)
+                        }
+                        if let muscles = exercise.targetMuscles, !muscles.isEmpty {
+                            guideSection("Target Muscles", text: muscles.joined(separator: ", "))
+                        }
+                        if let benefit = exercise.skateboardingBenefit, !benefit.isEmpty {
+                            guideSection("Skating Relevance", text: benefit)
+                        }
+                        if let notes = exercise.safetyNotes, !notes.isEmpty {
+                            guideSection("Form and Safety", text: notes.joined(separator: "\n\n"))
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -242,6 +451,15 @@ struct WorkoutPlayerView: View {
             .accessibilityIdentifier("exercise-details-overlay")
         }
         .transition(.opacity.combined(with: .scale(scale: 0.96)))
+    }
+
+    private func guideSection(_ title: String, text: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(.headline)
+            Text(text)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private func sectionColor(_ section: String) -> Color {
@@ -263,14 +481,23 @@ struct WorkoutPlayerView: View {
     }
 }
 
+@MainActor
 struct SingleExercisePageView: View {
     let exercise: WorkoutExercise
     let difficulty: WorkoutDifficulty
     let index: Int
     let total: Int
+    let isActive: Bool
+    let automaticallyPlays: Bool
+    let sessionControlsPresent: Bool
+    private let videoURLOverride: URL?
 
     @Binding var showExerciseDetails: Bool
     @StateObject private var playbackController: ExercisePlaybackController
+    @State private var retryGeneration = 0
+    @State private var playRequested: Bool?
+
+    private var shouldPlay: Bool { isActive && (playRequested ?? automaticallyPlays) }
 
     init(
         exercise: WorkoutExercise,
@@ -278,20 +505,29 @@ struct SingleExercisePageView: View {
         index: Int,
         total: Int,
         showExerciseDetails: Binding<Bool>,
-        videoURLOverride: URL? = nil
+        videoURLOverride: URL? = nil,
+        isActive: Bool = true,
+        automaticallyPlays: Bool = true,
+        sessionControlsPresent: Bool = false
     ) {
         self.exercise = exercise
         self.difficulty = difficulty
         self.index = index
         self.total = total
+        self.isActive = isActive
+        self.automaticallyPlays = automaticallyPlays
+        self.sessionControlsPresent = sessionControlsPresent
+        self.videoURLOverride = videoURLOverride
         self._showExerciseDetails = showExerciseDetails
-        self._playbackController = StateObject(wrappedValue: ExercisePlaybackController(videoURL: videoURLOverride ?? exercise.getVideoURL()))
+        // Remote loading is deferred until this page is selected. TabView may
+        // construct neighboring pages before they are visible.
+        self._playbackController = StateObject(wrappedValue: ExercisePlaybackController(videoURL: videoURLOverride))
     }
 
     var body: some View {
         ZStack {
             GeometryReader { geometry in
-                WorkoutVideoPlayerView(player: playbackController.player, onLongPress: {
+                WorkoutVideoPlayerView(player: playbackController.player, shouldPlay: shouldPlay, onLongPress: {
                     withAnimation(.easeInOut(duration: 0.2)) {
                         showExerciseDetails = true
                     }
@@ -301,6 +537,37 @@ struct SingleExercisePageView: View {
                 .accessibilityHint("Long press for exercise details")
             }
             .ignoresSafeArea()
+
+            if playbackController.isLoading {
+                ProgressView("Loading video…")
+                    .tint(.white)
+                    .foregroundStyle(.white)
+                    .padding()
+                    .background(.black.opacity(0.75))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            } else if let error = playbackController.errorMessage {
+                VStack(spacing: 12) {
+                    Text(error)
+                        .multilineTextAlignment(.center)
+                    Button("Retry Video") {
+                        playbackController.retry()
+                        retryGeneration += 1
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("retry-exercise-video")
+                    Button("Exercise Instructions") { showExerciseDetails = true }
+                }
+                .foregroundStyle(.white)
+                .padding()
+                .background(.black.opacity(0.8))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .padding(.horizontal, 28)
+            } else if exercise.videoFile == nil && videoURLOverride == nil {
+                Text("No video is available for this exercise.")
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .padding()
+            }
 
             VStack {
                 VStack(alignment: .leading, spacing: 8) {
@@ -331,6 +598,24 @@ struct SingleExercisePageView: View {
                             Spacer()
 
                             Button {
+                                playRequested = !shouldPlay
+                            } label: {
+                                Label(shouldPlay ? "Pause Video" : "Play Video", systemImage: shouldPlay ? "pause.fill" : "play.fill")
+                                    .font(.subheadline)
+                                    .fontWeight(.semibold)
+                                    .foregroundColor(.white)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 8)
+                                    .background(Color.black.opacity(0.55))
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!isActive)
+                            .accessibilityIdentifier("play-pause-video-button")
+                            .accessibilityHint("Video controls do not change the session timer")
+
+                            Button {
+                                playRequested = true
                                 playbackController.restart()
                             } label: {
                                 Label("Replay", systemImage: "arrow.counterclockwise")
@@ -343,6 +628,7 @@ struct SingleExercisePageView: View {
                                     .clipShape(Capsule())
                             }
                             .buttonStyle(.plain)
+                            .disabled(!isActive)
                             .accessibilityIdentifier("replay-video-button")
                             .accessibilityLabel("Replay exercise video")
                             .accessibilityHint("Restarts the current exercise video from the beginning")
@@ -350,7 +636,7 @@ struct SingleExercisePageView: View {
                     }
                 }
                 .padding(.horizontal)
-                .padding(.top, 80)
+                .padding(.top, sessionControlsPresent ? 140 : 100)
                 .background(
                     LinearGradient(
                         gradient: Gradient(colors: [Color.black.opacity(0.6), Color.clear]),
@@ -369,6 +655,11 @@ struct SingleExercisePageView: View {
                         .padding(.horizontal, 30)
                         .shadow(color: .black, radius: 2)
                         .fixedSize(horizontal: false, vertical: true)
+
+                    Button("Exercise Instructions") { showExerciseDetails = true }
+                        .buttonStyle(.bordered)
+                        .tint(.white)
+                        .accessibilityIdentifier("show-exercise-instructions")
 
                     HStack(alignment: .top, spacing: 10) {
                         Image(systemName: "info.circle.fill")
@@ -413,6 +704,20 @@ struct SingleExercisePageView: View {
                 )
             }
         }
+        .task(id: "\(isActive)-\(retryGeneration)") {
+            guard isActive else {
+                playbackController.stopLoading()
+                return
+            }
+            playbackController.allowPlayback()
+            guard videoURLOverride == nil, let filename = exercise.videoFile, !filename.isEmpty else { return }
+            await playbackController.loadVideo(named: filename)
+        }
+        .onDisappear { playbackController.stopLoading() }
+        .onChange(of: isActive) { active in
+            if !active { playRequested = nil }
+        }
+        .onChange(of: automaticallyPlays) { _ in playRequested = nil }
     }
 
 

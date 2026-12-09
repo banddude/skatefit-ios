@@ -1,0 +1,2284 @@
+[
+  {
+    "name": "Full Body Workout",
+    "icon": "figure.strengthtraining.traditional",
+    "color": "blue",
+    "exercises": [
+      {
+        "section": "Warm-up",
+        "move": "Lay-back knee hugs",
+        "description": "Lie on your back and gently draw one knee toward your chest, then release and switch sides.",
+        "detailed_description": "Rest your head on the floor. Bring one knee toward your chest, holding behind the thigh or around the shin without pressing on the knee. Keep the other leg in a comfortable position; bend it if your back lifts or feels strained. Move in and out slowly rather than pulling harder. Breathe normally.",
+        "target_muscles": [
+          "glutes",
+          "hip rotators"
+        ],
+        "equipment": "none",
+        "exercise_type": "mobility",
+        "duration_per_rep": "Slow, comfortable movement",
+        "skateboarding_benefit": "Practices comfortable hip motion that may be useful when changing skating stance.",
+        "json_file": "lay_back_knee_hugs.json",
+        "video_file": "lay_back_knee_hugs",
+        "beginner": "6 reps per side (1 set)",
+        "intermediate": "8 reps per side (1 set)",
+        "advanced": "10 reps per side (1 set)",
+        "safety_notes": [
+          "Use a gentle range. Stop for hip, knee, or back pain."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "hips"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Straight-leg hugs",
+        "description": "On your back, support one thigh and gently straighten that knee until you feel a mild hamstring stretch.",
+        "detailed_description": "Lie with your head supported and bring one thigh toward your torso. Hold behind the thigh, then gradually extend the knee only as far as comfortable. A slight knee bend is fine. Keep your pelvis still and the other leg relaxed. Release between repetitions; do not bounce or pull on the knee joint.",
+        "target_muscles": [
+          "hamstrings"
+        ],
+        "equipment": "none",
+        "exercise_type": "mobility",
+        "duration_per_rep": "Slow extension and release",
+        "skateboarding_benefit": "Practices hamstring range of motion used in varied lower-body positions.",
+        "json_file": "straight_leg_hugs.json",
+        "video_file": "straight_leg_hugs",
+        "beginner": "6 reps per side (1 set)",
+        "intermediate": "8 reps per side (1 set)",
+        "advanced": "10 reps per side (1 set)",
+        "safety_notes": [
+          "Do not lock the knee or force the leg toward your face."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "legs"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Glute bridges",
+        "description": "Lift and lower your hips from a bent-knee position while keeping your ribs and pelvis controlled.",
+        "detailed_description": "Lie on your back with both feet flat and knees bent. Press through your feet and squeeze your buttocks to raise your hips. Stop when your trunk and thighs form a comfortable line; do not gain height by arching your back. Pause briefly and lower slowly. Keep breathing throughout.",
+        "target_muscles": [
+          "glutes",
+          "hamstrings",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled lift, brief pause, controlled lowering",
+        "skateboarding_benefit": "Trains hip-extension strength used in many lower-body activities.",
+        "json_file": "glute_bridges.json",
+        "video_file": "glute_bridges",
+        "beginner": "8 reps (1 set)",
+        "intermediate": "10 reps (1 set)",
+        "advanced": "12 reps (1 set)",
+        "safety_notes": [
+          "Keep the effort in the hips. Reduce the height if your lower back takes over."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "legs",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Banded glute-bridge abductors",
+        "description": "Hold a comfortable bridge and gently press your knees apart against a light band.",
+        "detailed_description": "Place a loop band above the knees, not across the knee joints. Lie on your back with feet planted and raise your hips into a comfortable bridge. Move your knees slightly apart without rolling the feet or arching your back, then return slowly. Keep enough band tension for control and lower your hips to rest between sets.",
+        "target_muscles": [
+          "glutes",
+          "hip abductors",
+          "hamstrings",
+          "core"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled outward press and return",
+        "skateboarding_benefit": "Trains hip extension and outward hip control as general conditioning.",
+        "json_file": "banded_glute_bridge_abductors.json",
+        "video_file": "banded_glute_bridge_abductors",
+        "beginner": "8 presses (1 set; light band)",
+        "intermediate": "10 presses (1 set; manageable band)",
+        "advanced": "12 presses (1 set; manageable band)",
+        "safety_notes": [
+          "Use a light band that allows a small, controlled range. The drill is not a guarantee against knee injuries."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "exercise-library"
+        ],
+        "body_parts": [
+          "glutes",
+          "hips",
+          "legs",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Ankle circles",
+        "description": "Lift one foot and make small, smooth ankle circles in both directions.",
+        "detailed_description": "Sit down or hold a stable support if standing. Keep the lower leg still while circling the foot slowly. Use a comfortable range rather than forcing the end of the movement. Reverse direction, then change feet. The circles should be easy and controlled.",
+        "target_muscles": [
+          "calves",
+          "shin muscles",
+          "ankle stabilizers"
+        ],
+        "equipment": "none",
+        "exercise_type": "mobility",
+        "duration_per_rep": "Slow, smooth circles",
+        "skateboarding_benefit": "Practices ankle motion before or after activity; it does not replace skating skill practice.",
+        "json_file": "ankle_circles.json",
+        "video_file": "ankle_circles",
+        "beginner": "6 circles each direction per foot (1 set)",
+        "intermediate": "8 circles each direction per foot (1 set)",
+        "advanced": "10 circles each direction per foot (1 set)",
+        "safety_notes": [
+          "Sitting is a useful option if balancing is difficult. Do not use circles to push through a painful or swollen ankle."
+        ],
+        "source_ids": [
+          "ankle-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "ankles"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Banded ankle flicks",
+        "description": "Move the foot against light band resistance, returning slowly after each movement.",
+        "detailed_description": "Sit with the lower leg supported. Position a light band securely so it resists the direction you are training. Move at the ankle while keeping the knee still, then return slowly. Reposition the band to train another direction; do not twist the knee to create the movement. Learn each direction slowly before increasing speed.",
+        "target_muscles": [
+          "calves",
+          "shin muscles",
+          "ankle stabilizers"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled movement and return; no snapping",
+        "skateboarding_benefit": "Trains the muscles that move and steady the ankle.",
+        "json_file": "banded_ankle_flicks.json",
+        "video_file": "banded_ankle_flicks",
+        "beginner": "6 reps in each trained direction per foot (1 set; light band)",
+        "intermediate": "8 reps in each trained direction per foot (1 set)",
+        "advanced": "10 reps in each trained direction per foot (1 set)",
+        "safety_notes": [
+          "Check the band and anchor before use. Keep the band away from your face and avoid quick, forceful flicks."
+        ],
+        "source_ids": [
+          "ankle-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "ankles"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Banded knee drives",
+        "description": "Raise one knee against a loop band while keeping the standing leg and trunk steady.",
+        "detailed_description": "Place a secure loop band around the feet and stand beside a stable support. Lift one knee to a comfortable height without leaning backward. Keep the standing knee soft and lower the foot slowly. Use only enough resistance to maintain the same posture through the set.",
+        "target_muscles": [
+          "hip flexors",
+          "glutes",
+          "core"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled knee lift and lowering",
+        "skateboarding_benefit": "Trains hip flexion and single-leg control; transfer to tricks is not assured.",
+        "json_file": "banded_knee_drives.json",
+        "video_file": "banded_knee_drives",
+        "beginner": "6 reps per side (1 set; no added load while learning)",
+        "intermediate": "8 reps per side (2 sets; manageable resistance)",
+        "advanced": "10 reps per side (2 sets; manageable resistance)",
+        "safety_notes": [
+          "Use support or remove the band while learning. Stop if the band slips or catches your foot."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "hips",
+          "glutes",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Lateral banded walk",
+        "description": "Take small sideways steps with a loop band above your knees and a comfortable knee bend.",
+        "detailed_description": "Stand with feet apart so the band is lightly tensioned. Bend your hips and knees slightly, then step sideways without tipping the trunk. Bring the trailing foot in under control without letting the band pull the knees together. Keep knees generally aligned with the feet. Take the same number of steps back.",
+        "target_muscles": [
+          "hip abductors",
+          "glutes",
+          "quadriceps"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "strength",
+        "duration_per_rep": "Small, controlled steps",
+        "skateboarding_benefit": "Trains lateral hip strength and control relevant to general balance demands.",
+        "json_file": "lateral_banded_walk.json",
+        "video_file": "lateral_banded_walk",
+        "beginner": "6 steps each way (1 set; light band)",
+        "intermediate": "8 steps each way (1 set)",
+        "advanced": "10 steps each way (1 set)",
+        "safety_notes": [
+          "Keep steps small. Use a lighter band if the knees collapse inward or you have to drag the feet."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "hips",
+          "glutes",
+          "legs"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Balanced RDL pass-through",
+        "description": "Hinge on one leg, stand back up, and pass a light weight beneath the raised knee.",
+        "detailed_description": "Stand on one leg with a soft knee and a light weight in one hand. Hinge at the hip as the free leg extends behind you. Return toward standing, bring the free knee forward, and transfer the weight beneath that raised knee. Keep the pelvis controlled and use a short range. Practice the hinge and transfer separately without weight first.",
+        "target_muscles": [
+          "hamstrings",
+          "glutes",
+          "core"
+        ],
+        "equipment": "dumbbell",
+        "exercise_type": "balance",
+        "duration_per_rep": "Slow hinge, controlled transfer, steady return",
+        "skateboarding_benefit": "Challenges single-leg hip control and coordination as general conditioning.",
+        "json_file": "balanced_rdl_pass_through.json",
+        "video_file": "balanced_rdl_pass_through",
+        "beginner": "6 reps per side (1 set; no added load while learning)",
+        "intermediate": "8 reps per side (2 sets; manageable resistance)",
+        "advanced": "10 reps per side (2 sets; manageable resistance)",
+        "safety_notes": [
+          "This is a coordination progression, not an entry-level weighted exercise. Use no weight or a very light object first; keep clear space around your feet."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "balance-basics",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Banded side leg raise",
+        "description": "Lift one leg slightly to the side against a light band while keeping your pelvis level.",
+        "detailed_description": "Stand next to a stable support with a loop band around the lower legs. Keep your toes facing mostly forward and lift one leg a short distance sideways. Avoid leaning or rolling the pelvis to lift higher. Return the foot slowly. Work both sides with the same controlled range.",
+        "target_muscles": [
+          "hip abductors",
+          "glutes"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled lift and lowering",
+        "skateboarding_benefit": "Trains outward hip strength and control on the supporting leg.",
+        "json_file": "banded_side_leg_raise.json",
+        "video_file": "banded_side_leg_raise",
+        "beginner": "6 reps per side (1 set; no added load while learning)",
+        "intermediate": "8 reps per side (2 sets; manageable resistance)",
+        "advanced": "10 reps per side (2 sets; manageable resistance)",
+        "safety_notes": [
+          "Use hand support if needed. Keep the band clear of the knee joints."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "hips",
+          "glutes"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Weighted single-leg balance hold",
+        "description": "Hold a steady single-leg stance; add light weights only after the bodyweight version is controlled.",
+        "detailed_description": "Stand near a stable support on a firm, clear floor. Shift onto one foot, soften that knee, and lift the other foot slightly. Keep the pelvis level and breathe normally. If using dumbbells, hold them quietly at your sides. Put the free foot down before balance deteriorates.",
+        "target_muscles": [
+          "glutes",
+          "calves",
+          "ankle stabilizers",
+          "core"
+        ],
+        "equipment": "dumbbells",
+        "exercise_type": "balance",
+        "duration_per_rep": "Steady hold",
+        "skateboarding_benefit": "Practices single-leg balance and postural control.",
+        "json_file": "weighted_single_leg_balance_hold.json",
+        "video_file": "weighted_single_leg_balance_hold",
+        "beginner": "Hold 10 seconds per side (1 set; no weights)",
+        "intermediate": "Hold 20 seconds per side (1 set; optional light weights)",
+        "advanced": "Hold 30 seconds per side (1 set; optional manageable weights)",
+        "safety_notes": [
+          "Weights at your sides do not inherently raise your centre of mass. Begin without weights and avoid closing your eyes or using an unstable surface."
+        ],
+        "source_ids": [
+          "balance-basics",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "glutes",
+          "ankles",
+          "core"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Straight-leg hamstring hug",
+        "description": "Sit upright, support one thigh, and gently straighten that knee into a comfortable hamstring stretch.",
+        "detailed_description": "Sit on the floor with both legs comfortably in front. Bring one thigh toward the torso and support it with your hands from underneath. Gradually straighten the knee only as far as you can keep a comfortable posture and mild tension at the back of the thigh. Keep a small knee bend if needed. Release slowly and change legs; do not reach forcefully for the foot.",
+        "target_muscles": [
+          "hamstrings"
+        ],
+        "equipment": "none",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable sustained hold",
+        "skateboarding_benefit": "Works on comfortable hamstring flexibility after activity.",
+        "json_file": "straight_leg_hamstring_hug.json",
+        "video_file": "straight_leg_hamstring_hug",
+        "beginner": "Hold 15 seconds per side (1 hold)",
+        "intermediate": "Hold 20 seconds per side (1 hold)",
+        "advanced": "Hold 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "The clip is seated, unlike the separate lying straight-leg-hugs drill. Keep the leg supported under the thigh and avoid forcing a locked knee or pulling through tingling or pain."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "legs"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Calf wall stretch",
+        "description": "Use a wall for support while gently stretching the calf with the heel supported.",
+        "detailed_description": "Face a wall and support yourself with your hands. Place the ball of one foot against the wall with the heel resting on the floor, as shown. Keep that knee comfortably straight without locking it. Move toward the wall only until you feel mild calf tension. If this setup is uncomfortable, use a rear-leg calf stretch with both feet flat instead.",
+        "target_muscles": [
+          "calves"
+        ],
+        "equipment": "wall",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable sustained hold",
+        "skateboarding_benefit": "Works on calf flexibility and comfortable ankle range of motion.",
+        "json_file": "calf_wall_stretch.json",
+        "video_file": "calf_wall_stretch",
+        "beginner": "Hold 15 seconds per side (1 hold)",
+        "intermediate": "Hold 20 seconds per side (1 hold)",
+        "advanced": "Hold 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "Use mild tension, not a strong or painful pull. Do not bounce or force pressure through the Achilles tendon."
+        ],
+        "source_ids": [
+          "ankle-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "ankles"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Figure-four stretch",
+        "description": "Cross one ankle over the opposite thigh and gently bring the supporting thigh toward you.",
+        "detailed_description": "Lie on your back with knees bent. Rest one ankle on the opposite thigh above the knee. Support the uncrossed thigh and draw it toward you until you feel a comfortable stretch around the crossed hip. Keep the head relaxed and avoid pressing down on the crossed knee. Release slowly and change sides.",
+        "target_muscles": [
+          "glutes",
+          "hip rotators"
+        ],
+        "equipment": "none",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable sustained hold",
+        "skateboarding_benefit": "Works on posterior hip flexibility; it does not establish or restore a measured stance imbalance.",
+        "json_file": "figure_four_stretch.json",
+        "video_file": "figure_four_stretch",
+        "beginner": "Hold 15 seconds per side (1 hold)",
+        "intermediate": "Hold 20 seconds per side (1 hold)",
+        "advanced": "Hold 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "The primary stretch is around the glutes and hip rotators, not a direct stretch of the hip flexors or IT band. Stop for knee or groin pain."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "hips"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Standing crossed-leg hamstring",
+        "description": "Cross your feet lightly and hinge forward only to a comfortable hamstring stretch.",
+        "detailed_description": "Stand beside a support with one foot lightly crossed in front of the other. Keep the knees soft and hinge from the hips, using a small range. Stop when you feel mild tension at the back of the legs; the location can vary with stance. Return upright slowly and swap the crossing position. A seated or lying stretch is an option if balance is difficult.",
+        "target_muscles": [
+          "hamstrings"
+        ],
+        "equipment": "none",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable sustained hold",
+        "skateboarding_benefit": "Works on hamstring flexibility; the crossing stance also requires balance.",
+        "json_file": "standing_crossed_leg_hamstring.json",
+        "video_file": "standing_crossed_leg_hamstring",
+        "beginner": "Hold 15 seconds per side (1 hold)",
+        "intermediate": "Hold 20 seconds per side (1 hold)",
+        "advanced": "Hold 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "Do not force a locked knee, round down to reach the floor, or assume the front leg alone is being stretched."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "legs"
+        ]
+      }
+    ],
+    "description": "A session focused on hips, legs, ankles, and trunk control. Add upper-body pushing and pulling separately for a balanced strength plan.",
+    "guidance": [
+      "Before strength or jumping, warm up with 5–10 minutes of easy movement and a few controlled practice repetitions.",
+      "For a new routine, begin with one set of a few exercises. Add the remaining exercises or an extra set gradually, depending on recovery.",
+      "Rest until breathing and technique are ready for the next set. About 1–2 minutes is a starting point for controlled strength work; allow longer when needed.",
+      "Choose resistance that leaves a few comfortable repetitions in reserve. Progress one variable at a time; a fixed weight is not prescribed by the difficulty label.",
+      "Allow recovery between demanding sessions for the same muscles. Finish with a few minutes of easier movement rather than stopping abruptly."
+    ],
+    "safety_notes": [
+      "These are general fitness suggestions for adults, not rehabilitation or an individual exercise prescription. Get qualified advice if you have an injury, symptoms, or a condition that affects exercise.",
+      "Stop if you feel pain, dizziness, or become unwell. Use a comfortable range and keep breathing; do not push through pain to finish the listed repetitions.",
+      "Difficulty labels are options, not required milestones. Use less resistance, fewer repetitions, a smaller range, or a simpler variation whenever control is difficult.",
+      "Videos may show a more difficult variation. Follow the easier instructions when learning; you do not need to match the demonstrator’s depth, speed, or weight."
+    ],
+    "body_parts": [
+      "legs",
+      "glutes",
+      "ankles",
+      "hips",
+      "core"
+    ],
+    "training_goals": [
+      "manuals",
+      "landing_stability",
+      "board_control",
+      "injury_prevention"
+    ],
+    "content_revision": 1,
+    "source_ids": [
+      "safe-exercise",
+      "resistance-2026",
+      "balanced-strength",
+      "rest-context"
+    ]
+  },
+  {
+    "name": "Pop Power",
+    "icon": "bolt.fill",
+    "color": "yellow",
+    "exercises": [
+      {
+        "section": "Warm-up",
+        "move": "Squat + calf raise hold",
+        "description": "Rise from a comfortable squat into a calf raise and hold briefly before lowering the heels.",
+        "detailed_description": "Begin with feet comfortably apart and a stable support nearby. Lower into a manageable squat, then stand up through the feet. Rise onto the balls of the feet at the top, pause briefly, and lower the heels before the next repetition. Keep the knees controlled and avoid rushing from the squat into a jump.",
+        "target_muscles": [
+          "quadriceps",
+          "glutes",
+          "calves",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled squat and rise, then brief heel-raise hold",
+        "skateboarding_benefit": "Combines leg endurance with ankle control; it is not an exact model of an ollie.",
+        "json_file": "squat_calf_raise_hold.json",
+        "video_file": "squat_calf_raise_hold",
+        "beginner": "5 squat-to-heel-raises (1 set; 2-second hold at the top)",
+        "intermediate": "6 squat-to-heel-raises (1 set; 3-second hold)",
+        "advanced": "8 squat-to-heel-raises (1 set; 3-second hold)",
+        "safety_notes": [
+          "The demonstrated sequence is squat, stand, then heel raise. Practice the squat and calf raise separately if balance is difficult."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "balance-basics"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "ankles",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Banded side jumps",
+        "description": "Make small sideways jumps across a flat floor marker and settle each landing.",
+        "detailed_description": "The demonstration lays a band flat on the floor as a marker; it is not worn around the legs. On a clear, non-slip surface, make a small sideways jump and land with soft hips and knees. Regain balance before returning across the line. A taped line or an imaginary line avoids a loose-band trip hazard.",
+        "target_muscles": [
+          "hip abductors",
+          "glutes",
+          "quadriceps",
+          "calves",
+          "core"
+        ],
+        "equipment": "flat floor marker (optional)",
+        "exercise_type": "power",
+        "duration_per_rep": "Small jump, settle the landing, reset",
+        "skateboarding_benefit": "Trains lateral jumping and landing control. This is conditioning rather than kickflip or heelflip instruction.",
+        "json_file": "banded_side_jumps.json",
+        "video_file": "banded_side_jumps",
+        "beginner": "6 side steps each way (1 set; no jump)",
+        "intermediate": "5 small jumps each way (1 set)",
+        "advanced": "5 small jumps each way (2 sets)",
+        "safety_notes": [
+          "Optional jumping drill. Beginners use sideways steps. Do not wear a band around the ankles for this variation; keep any floor marker flat and outside the landing area."
+        ],
+        "source_ids": [
+          "plyometric-principles",
+          "lateral-jump",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "hips",
+          "glutes",
+          "legs",
+          "ankles",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Isolated foot banded hi-knee pop-ups",
+        "description": "Drive one knee upward against light band resistance while keeping the standing side controlled.",
+        "detailed_description": "Place a light loop band securely around the feet and begin near a support. Lift one knee without leaning back or twisting the pelvis. Return the foot quietly and regain balance before repeating. Learn the controlled, non-jumping version before adding the quicker variation shown. A quicker movement should still stop well before form breaks down.",
+        "target_muscles": [
+          "hip flexors",
+          "glutes",
+          "calves",
+          "core"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "power",
+        "duration_per_rep": "Controlled drive and return; speed is optional",
+        "skateboarding_benefit": "Trains knee-drive coordination and single-leg control; it does not reproduce the full ollie movement.",
+        "json_file": "isolated_foot_banded_hi_knee_pop_ups.json",
+        "video_file": "isolated_foot_banded_hi_knee_pop_ups",
+        "beginner": "5 controlled knee drives per side (1 set; no hop)",
+        "intermediate": "6 reps per side (2 sets; light band)",
+        "advanced": "8 reps per side (2 sets; manageable band)",
+        "safety_notes": [
+          "Begin without the band if it catches the feet. Do not add hopping unless you can control single-leg landings."
+        ],
+        "source_ids": [
+          "plyometric-principles",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "hips",
+          "glutes",
+          "ankles",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Jump squats",
+        "description": "Jump from a comfortable squat and settle into a soft, balanced landing.",
+        "detailed_description": "Stand on a level, non-slip surface with room overhead. Bend your hips and knees, then push through your feet to make a small vertical jump. Land with the knees soft and generally aligned with the feet. Absorb the landing through the hips and knees, then reset. Stop the set when landings become noisy, unsteady, or difficult to control.",
+        "target_muscles": [
+          "quadriceps",
+          "glutes",
+          "calves",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "power",
+        "duration_per_rep": "Jump, controlled landing, full reset",
+        "skateboarding_benefit": "Trains general lower-body jumping power and landing control. Improvements in ollie height are not guaranteed.",
+        "json_file": "jump_squats.json",
+        "video_file": "jump_squats",
+        "beginner": "6 squat-to-calf-raises (1 set; no jump)",
+        "intermediate": "5 small jumps (2 sets)",
+        "advanced": "6 controlled jumps (3 sets)",
+        "safety_notes": [
+          "Optional jumping drill. Use a squat-to-calf-raise without leaving the floor while learning. Jump height is secondary to landing control."
+        ],
+        "source_ids": [
+          "plyometric-principles",
+          "resistance-2026",
+          "lateral-jump"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "ankles",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Banded crab squat leaps",
+        "description": "Make small lateral squat jumps with a light band only after learning controlled unbanded landings.",
+        "detailed_description": "Place a light loop band above the knees and stand with feet apart. Make a small sideways jump from a comfortable quarter squat. Allow your hips and knees to extend during takeoff, then bend them to absorb the landing. Regain balance before reversing direction. The band should remain secure without forcing a wide stance.",
+        "target_muscles": [
+          "hip abductors",
+          "glutes",
+          "quadriceps",
+          "calves",
+          "core"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "power",
+        "duration_per_rep": "Small jump, controlled landing, reset",
+        "skateboarding_benefit": "Trains lateral power and hip control as general conditioning.",
+        "json_file": "banded_crab_squat_leaps.json",
+        "video_file": "banded_crab_squat_leaps",
+        "beginner": "6 lateral steps each way (1 set; no jump)",
+        "intermediate": "4 small jumps each way (1 set; band optional)",
+        "advanced": "4 small jumps each way (2 sets; light band optional)",
+        "safety_notes": [
+          "Optional alternative to the other jumping drills. Use lateral band walks instead when learning; do not combine every jump variation into a fatiguing circuit."
+        ],
+        "source_ids": [
+          "plyometric-principles",
+          "lateral-jump"
+        ],
+        "body_parts": [
+          "hips",
+          "glutes",
+          "legs",
+          "ankles",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Single foot explosive calf raises",
+        "description": "Raise one heel with control; use a quicker upward phase only after slower raises are comfortable.",
+        "detailed_description": "Hold a stable support and stand on one foot on the floor. Keep the ankle aligned over the forefoot as you raise the heel. Pause or reset, then lower slowly. Begin with both feet or slow single-leg raises. A quicker rise is a later option, not a reason to bounce or rush the lowering phase.",
+        "target_muscles": [
+          "calves",
+          "ankle stabilizers"
+        ],
+        "equipment": "wall or sturdy support",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled rise and slow lowering",
+        "skateboarding_benefit": "Trains calf strength and ankle control used in many lower-body tasks.",
+        "json_file": "single_foot_explosive_calf_raises.json",
+        "video_file": "single_foot_explosive_calf_raises",
+        "beginner": "6 slow raises per side (1 set; use both feet if needed)",
+        "intermediate": "8 controlled raises per side (2 sets)",
+        "advanced": "8 raises per side (2 sets; quicker rise only if controlled)",
+        "safety_notes": [
+          "Stay on the floor while learning. Stop for Achilles or ankle pain and avoid repeated bouncing."
+        ],
+        "source_ids": [
+          "ankle-conditioning",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "ankles"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Weighted step ups",
+        "description": "Step onto a stable, low platform with controlled ascent and descent; add weight only after bodyweight practice.",
+        "detailed_description": "Face a secure step and place the whole working foot on it. Stand up mainly through that leg without bouncing off the trailing foot. Keep the knee generally aligned with the foot and pelvis level. Lower the trailing foot back to the floor slowly, then return to the start. Choose a height you can control without leaning or pushing off hard.",
+        "target_muscles": [
+          "quadriceps",
+          "glutes",
+          "hamstrings",
+          "calves",
+          "core"
+        ],
+        "equipment": "dumbbells, sturdy step or exercise box",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled step up and slow step down",
+        "skateboarding_benefit": "Trains single-leg strength and control that may support general skating fitness.",
+        "json_file": "weighted_step_ups.json",
+        "video_file": "weighted_step_ups",
+        "beginner": "6 reps per side (1 set; no added load while learning)",
+        "intermediate": "8 reps per side (2 sets; manageable resistance)",
+        "advanced": "10 reps per side (2 sets; manageable resistance)",
+        "safety_notes": [
+          "Do not use a rolling chair or unstable furniture. A higher step is not automatically better; begin below knee height and without weights."
+        ],
+        "source_ids": [
+          "step-up",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "ankles",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Alternating step ups with high knees",
+        "description": "Alternate low step-ups, adding a comfortable knee lift when steady at the top.",
+        "detailed_description": "Use a secure, low step. Place the whole foot on the surface, stand up, and raise the opposite knee only if you can stay balanced. Step back down slowly and alternate the leading leg. Keep a steady, manageable rhythm. Avoid hopping from the step or rushing to complete more repetitions.",
+        "target_muscles": [
+          "quadriceps",
+          "glutes",
+          "hip flexors",
+          "core"
+        ],
+        "equipment": "sturdy step or exercise box",
+        "exercise_type": "conditioning",
+        "duration_per_rep": "Steady controlled rhythm",
+        "skateboarding_benefit": "Combines leg work and coordination; sustained effort can contribute to general conditioning.",
+        "json_file": "alternating_step_ups_high_knees.json",
+        "video_file": "alternating_step_ups_high_knees",
+        "beginner": "15 seconds (1 set; ordinary step-ups allowed)",
+        "intermediate": "20 seconds (2 sets)",
+        "advanced": "25 seconds (2 sets)",
+        "safety_notes": [
+          "Begin with ordinary step-ups. Lower the step or remove the knee lift if balance or breathing becomes difficult to control."
+        ],
+        "source_ids": [
+          "step-up",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "hips",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Isometric single foot squat holds",
+        "description": "Hold a shallow single-leg squat with stable hand support as needed.",
+        "detailed_description": "Stand beside a sturdy support. Shift onto one leg, bend that hip and knee a small amount, and keep the knee aligned with the foot. Hold briefly while breathing normally, then stand and rest. Use the free foot lightly on the floor or more hand support to make the position manageable.",
+        "target_muscles": [
+          "quadriceps",
+          "glutes",
+          "core"
+        ],
+        "equipment": "wall or sturdy support, dumbbell (optional)",
+        "exercise_type": "strength",
+        "duration_per_rep": "Brief steady hold followed by rest",
+        "skateboarding_benefit": "Trains single-leg strength and control in a bent-knee position.",
+        "json_file": "isometric_single_foot_squat_holds.json",
+        "video_file": "isometric_single_foot_squat_holds",
+        "beginner": "Hold 5 seconds per side (3 holds; hand or toe support)",
+        "intermediate": "Hold 8 seconds per side (3 holds)",
+        "advanced": "Hold 10 seconds per side (3 holds)",
+        "safety_notes": [
+          "The video shows a demanding deep single-leg squat with a weight held forward. The suggested starting option is a supported shallow hold; do not copy the depth or weight before you can control it."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "balance-basics",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Mountain climber plank hold with leg kickbacks",
+        "description": "From a steady plank, move one knee inward and extend that leg back without arching your lower back.",
+        "detailed_description": "Place hands under shoulders and make a comfortable plank. Bring one knee forward, then extend that leg back with a small controlled lift. Return the foot to the floor and change sides. Keep the ribs and pelvis steady rather than lifting the leg as high as possible. An elevated plank on a secure bench is an easier option.",
+        "target_muscles": [
+          "core",
+          "glutes",
+          "hip flexors",
+          "shoulders"
+        ],
+        "equipment": "none",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled knee drive and leg extension",
+        "skateboarding_benefit": "Trains trunk control while the legs move independently.",
+        "json_file": "mountain_climber_plank_hold_leg_kickbacks.json",
+        "video_file": "mountain_climber_plank_hold_leg_kickbacks",
+        "beginner": "6 total repetitions (1 set; elevated plank allowed)",
+        "intermediate": "8 total repetitions (2 sets)",
+        "advanced": "10 total repetitions (2 sets)",
+        "safety_notes": [
+          "Use a secure elevated surface if a floor plank is too demanding. Stop if wrists, shoulders, or lower back hurt."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "core",
+          "glutes",
+          "hips",
+          "upper_body"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Mountain climber burnout",
+        "description": "Alternate knee drives from a plank at a pace that keeps your trunk steady.",
+        "detailed_description": "Begin with hands under shoulders in a comfortable plank. Draw one knee forward, replace the foot, and switch sides. Move at a pace that allows steady breathing and keeps the hips from sagging or lifting excessively. Slow down or stop before technique deteriorates. Use a secure elevated surface for an easier version.",
+        "target_muscles": [
+          "core",
+          "hip flexors",
+          "shoulders"
+        ],
+        "equipment": "none",
+        "exercise_type": "conditioning",
+        "duration_per_rep": "Steady, controllable rhythm",
+        "skateboarding_benefit": "Adds a short general-conditioning effort; it is not necessary to train to exhaustion.",
+        "json_file": "mountain_climber_burnout.json",
+        "video_file": "mountain_climber_burnout",
+        "beginner": "10 seconds at an easy pace (1 set; optional)",
+        "intermediate": "15 seconds at a manageable pace (1 set; optional)",
+        "advanced": "20 seconds at a controlled brisk pace (1 set; optional)",
+        "safety_notes": [
+          "Despite the exercise name, this is not an all-out effort. Skip the finisher when fatigued or before demanding skating."
+        ],
+        "source_ids": [
+          "safe-exercise",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "core",
+          "hips",
+          "upper_body"
+        ]
+      }
+    ],
+    "description": "General lower-body strength, jump preparation, and landing-control drills. These exercises do not teach or guarantee a higher ollie.",
+    "guidance": [
+      "Before strength or jumping, warm up with 5–10 minutes of easy movement and a few controlled practice repetitions.",
+      "Treat the jumping exercises as options. Start with one jumping drill per session, or use the listed non-jumping versions; do not rush through every jump variation as a circuit.",
+      "Keep power sets short and take roughly 2–3 minutes of rest between demanding jump sets, or longer until ready. Stop a set when landing quality drops.",
+      "Learn controlled unbanded landings before adding a band, more speed, or extra repetitions. Increase one challenge at a time.",
+      "The final mountain climber exercise is optional and controlled. Skip it when fatigued, and finish with easy movement."
+    ],
+    "safety_notes": [
+      "These are general fitness suggestions for adults, not rehabilitation or an individual exercise prescription. Get qualified advice if you have an injury, symptoms, or a condition that affects exercise.",
+      "Stop if you feel pain, dizziness, or become unwell. Use a comfortable range and keep breathing; do not push through pain to finish the listed repetitions.",
+      "Difficulty labels are options, not required milestones. Use less resistance, fewer repetitions, a smaller range, or a simpler variation whenever control is difficult.",
+      "Videos may show a more difficult variation. Follow the easier instructions when learning; you do not need to match the demonstrator’s depth, speed, or weight."
+    ],
+    "body_parts": [
+      "legs",
+      "glutes",
+      "ankles",
+      "hips",
+      "core"
+    ],
+    "training_goals": [
+      "higher_pop",
+      "landing_stability",
+      "push_power"
+    ],
+    "content_revision": 1,
+    "source_ids": [
+      "safe-exercise",
+      "resistance-2026",
+      "balanced-strength",
+      "rest-context",
+      "plyometric-principles"
+    ]
+  },
+  {
+    "name": "Mobility & Activation",
+    "icon": "figure.flexibility",
+    "color": "orange",
+    "exercises": [
+      {
+        "section": "Warm-up",
+        "move": "Kneeling ins and outs",
+        "description": "From half kneeling, shift gently forward into a lunge and back toward a front-leg hamstring stretch.",
+        "detailed_description": "Pad the rear knee and place the other foot forward. With your torso controlled, move a small amount forward until the front of the rear hip feels mild tension. Shift the hips back, letting the front leg straighten comfortably with its heel supported. Alternate slowly between the two positions, then change sides. Do not force either end of the range.",
+        "target_muscles": [
+          "hip flexors",
+          "hamstrings"
+        ],
+        "equipment": "none",
+        "exercise_type": "mobility",
+        "duration_per_rep": "Slow movement in and out",
+        "skateboarding_benefit": "Practices hip motion in a supported position.",
+        "json_file": "kneeling_ins_and_outs.json",
+        "video_file": "kneeling_ins_and_outs",
+        "beginner": "6 reps per side (1 set)",
+        "intermediate": "8 reps per side (1 set)",
+        "advanced": "10 reps per side (1 set)",
+        "safety_notes": [
+          "The video shows a forward-and-back half-kneeling sequence, not side kneeling or abduction. Keep a slight bend in the front knee if needed and skip kneeling if it is painful."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "hips",
+          "legs"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Knee hug turns",
+        "description": "Lie on your back, draw one knee toward you, and make a small comfortable turn through that hip.",
+        "detailed_description": "Lie on your back with the head supported. Draw one knee toward the torso, supporting the thigh or shin without pressing on the knee joint. Guide the bent leg gently across and outward through a small comfortable hip range, then return and switch sides. Let the movement stay easy; do not force the knee or twist the back.",
+        "target_muscles": [
+          "glutes",
+          "hip rotators",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "mobility",
+        "duration_per_rep": "Slow lift, release, and controlled turn",
+        "skateboarding_benefit": "Practices hip motion and coordination; it does not teach the mechanics of rotational tricks.",
+        "json_file": "knee_hug_turns.json",
+        "video_file": "knee_hug_turns",
+        "beginner": "6 reps per side (1 set)",
+        "intermediate": "8 reps per side (1 set)",
+        "advanced": "10 reps per side (1 set)",
+        "safety_notes": [
+          "The video demonstrates a lying movement, not a standing pivot. Keep the head relaxed; use a simple knee-to-chest movement if turning is uncomfortable."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "balance-basics"
+        ],
+        "body_parts": [
+          "glutes",
+          "hips",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Heel floor bridges",
+        "description": "Raise your hips while keeping your heels on the floor and toes comfortably lifted.",
+        "detailed_description": "Lie on your back with knees bent and heels planted. Lift the toes if comfortable, then press through the heels to raise your hips. Stop before your back arches. Pause briefly and lower under control. Adjust how far the heels are from your hips if the hamstrings cramp, or use a normal feet-flat bridge.",
+        "target_muscles": [
+          "glutes",
+          "hamstrings",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled lift and lowering",
+        "skateboarding_benefit": "Trains hip-extension strength with a heel-supported bridge variation.",
+        "json_file": "heel_floor_bridges.json",
+        "video_file": "heel_floor_bridges",
+        "beginner": "8 reps (1 set)",
+        "intermediate": "10 reps (1 set)",
+        "advanced": "12 reps (1 set)",
+        "safety_notes": [
+          "This is primarily a strength drill, not a guaranteed calf or plantar-fascia stretch. Keep the neck relaxed."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "legs",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Pigeon bridges",
+        "description": "Use a comfortable crossed-leg bridge variation without forcing the crossed knee.",
+        "detailed_description": "Lie on your back with knees bent. If comfortable, place one ankle across the opposite thigh above the knee. Press through the planted foot and lift your hips only as far as you can keep the pelvis steady. Lower slowly and repeat before changing sides. Use a two-foot bridge if the crossed position causes discomfort.",
+        "target_muscles": [
+          "glutes",
+          "hamstrings",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled lift and lowering",
+        "skateboarding_benefit": "Trains hip extension and trunk control in a single-support variation.",
+        "json_file": "pigeon_bridges.json",
+        "video_file": "pigeon_bridges",
+        "beginner": "5 reps per side (1 set; two-foot bridge allowed)",
+        "intermediate": "6 reps per side (1 set)",
+        "advanced": "8 reps per side (1 set)",
+        "safety_notes": [
+          "Do not push down on the crossed knee or treat this as a forced hip-flexor stretch."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "hip-conditioning"
+        ],
+        "body_parts": [
+          "glutes",
+          "legs",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Banded Glute Bridge Abductors",
+        "description": "Hold a comfortable bridge and gently press your knees apart against a light band.",
+        "detailed_description": "Place a loop band above the knees, not across the knee joints. Lie on your back with feet planted and raise your hips into a comfortable bridge. Move your knees slightly apart without rolling the feet or arching your back, then return slowly. Keep enough band tension for control and lower your hips to rest between sets.",
+        "target_muscles": [
+          "glutes",
+          "hip abductors",
+          "hamstrings",
+          "core"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled outward press and return",
+        "skateboarding_benefit": "Trains hip extension and outward hip control as general conditioning.",
+        "json_file": "banded_glute_bridge_abductors.json",
+        "video_file": "banded_glute_bridge_abductors",
+        "beginner": "8 presses (1 set; light band)",
+        "intermediate": "10 presses (1 set; manageable band)",
+        "advanced": "12 presses (1 set; manageable band)",
+        "safety_notes": [
+          "Use a light band that allows a small, controlled range. The drill is not a guarantee against knee injuries."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "exercise-library"
+        ],
+        "body_parts": [
+          "glutes",
+          "hips",
+          "legs",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Banded abductors with kickouts",
+        "description": "Hold a light-band bridge and extend one knee at a time while keeping the hips controlled.",
+        "detailed_description": "Lie on your back with a loop band above the knees and both feet planted. Raise the hips into a comfortable bridge and keep gentle outward pressure against the band. Lift one foot and extend that knee only as far as the pelvis can stay steady, then replace the foot and switch. Use a two-foot bridge without the kickout while learning.",
+        "target_muscles": [
+          "glutes",
+          "hip abductors",
+          "hamstrings",
+          "quadriceps",
+          "core"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled outward movement, extension, and return",
+        "skateboarding_benefit": "Trains hip control while coordinating a leg extension.",
+        "json_file": "banded_abductors_with_kickouts.json",
+        "video_file": "banded_abductors_with_kickouts",
+        "beginner": "6 reps per side (1 set; light band)",
+        "intermediate": "8 reps per side (1 set)",
+        "advanced": "10 reps per side (1 set)",
+        "safety_notes": [
+          "The video shows a lying bridge variation, not a standing kick. Keep the neck relaxed, avoid locking the knee, and lower the hips if the back arches."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "hips",
+          "legs",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "1 foot heel bridges",
+        "description": "Lift your hips using one planted heel while keeping your pelvis as level as possible.",
+        "detailed_description": "Lie on your back with one knee bent and that heel planted. Lift the opposite foot and press through the working heel to raise your hips a comfortable amount. Keep the pelvis level and lower slowly. The free leg may stay bent; it does not need to point straight up. Return to a two-foot bridge if you cannot stay controlled.",
+        "target_muscles": [
+          "glutes",
+          "hamstrings",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled lift and lowering",
+        "skateboarding_benefit": "Trains single-leg hip extension and pelvic control.",
+        "json_file": "1_foot_heel_bridges.json",
+        "video_file": "1_foot_heel_bridges",
+        "beginner": "5 reps per side (1 set; two-foot bridge allowed)",
+        "intermediate": "6 reps per side (1 set)",
+        "advanced": "8 reps per side (1 set)",
+        "safety_notes": [
+          "Reduce height or use two feet if your hamstrings cramp or your back arches."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "legs",
+          "core"
+        ]
+      }
+    ],
+    "description": "Gentle hip movement and light bridge and band work. Keep this preparatory session comfortable rather than fatiguing.",
+    "guidance": [
+      "Begin with a few minutes of easy walking or similar movement before working through these drills.",
+      "One light set of each chosen drill is enough to start. Rest as needed and omit a position that is uncomfortable.",
+      "Mobility work uses a comfortable range. A deeper stretch or stronger band is not a requirement for the advanced option."
+    ],
+    "safety_notes": [
+      "These are general fitness suggestions for adults, not rehabilitation or an individual exercise prescription. Get qualified advice if you have an injury, symptoms, or a condition that affects exercise.",
+      "Stop if you feel pain, dizziness, or become unwell. Use a comfortable range and keep breathing; do not push through pain to finish the listed repetitions.",
+      "Difficulty labels are options, not required milestones. Use less resistance, fewer repetitions, a smaller range, or a simpler variation whenever control is difficult.",
+      "Videos may show a more difficult variation. Follow the easier instructions when learning; you do not need to match the demonstrator’s depth, speed, or weight."
+    ],
+    "body_parts": [
+      "hips",
+      "glutes",
+      "legs",
+      "core"
+    ],
+    "training_goals": [
+      "board_control",
+      "injury_prevention"
+    ],
+    "content_revision": 1,
+    "source_ids": [
+      "safe-exercise",
+      "resistance-2026",
+      "balanced-strength"
+    ]
+  },
+  {
+    "name": "Strength",
+    "icon": "dumbbell.fill",
+    "color": "purple",
+    "exercises": [
+      {
+        "section": "Main",
+        "move": "Thrusters",
+        "description": "Combine a controlled squat with a dumbbell press overhead, using a load you can manage comfortably.",
+        "detailed_description": "Hold light dumbbells at shoulder height and stand with a comfortable stance. Squat only as low as you can keep the feet grounded and back controlled. Stand and use the leg drive to help press overhead without arching the lower back. Lower the weights carefully to the shoulders before the next squat. Practice the squat and press separately first if needed.",
+        "target_muscles": [
+          "quadriceps",
+          "glutes",
+          "shoulders",
+          "triceps",
+          "core"
+        ],
+        "equipment": "dumbbells",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled squat, coordinated press, careful lowering",
+        "skateboarding_benefit": "Combines lower- and upper-body strength with trunk coordination.",
+        "json_file": "thrusters.json",
+        "video_file": "thrusters",
+        "beginner": "6 reps (1 set; no weight or very light dumbbells)",
+        "intermediate": "8 reps (2 sets; manageable dumbbells)",
+        "advanced": "10 reps (2 sets; manageable dumbbells)",
+        "safety_notes": [
+          "Use an unloaded or very light version first. Do not press through shoulder pain or choose a weight solely from the difficulty label."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "upper_body",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Squat hold and pulses",
+        "description": "Hold a comfortable squat with optional small pulses or a light-ball forward reach.",
+        "detailed_description": "Set a comfortable squat depth with the feet grounded and knees aligned. Hold briefly while breathing normally. Add small controlled pulses only if the position stays steady. The video also shows a medicine ball held at the chest and briefly reached forward; that is an optional added challenge. Bring the ball back before standing and resting.",
+        "target_muscles": [
+          "quadriceps",
+          "glutes",
+          "core",
+          "shoulders"
+        ],
+        "equipment": "medicine ball (optional)",
+        "exercise_type": "strength",
+        "duration_per_rep": "Short hold followed by controlled pulses",
+        "skateboarding_benefit": "Trains endurance in a bent-knee position; tolerance varies with the individual.",
+        "json_file": "squat_hold_and_pulses.json",
+        "video_file": "squat_hold_and_pulses",
+        "beginner": "Hold 10 seconds, then 5 pulses (1 set)",
+        "intermediate": "Hold 15 seconds, then 6 pulses (2 sets)",
+        "advanced": "Hold 20 seconds, then 8 pulses (2 sets)",
+        "safety_notes": [
+          "Begin without a ball. A forward reach adds demand to the shoulders and trunk; do not let it pull you off balance or force a deeper squat."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "core",
+          "upper_body"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Weighted Crab Walks",
+        "description": "Take small sideways steps in a comfortable squat while holding a light weight close to your chest.",
+        "detailed_description": "Stand with feet apart and hold one light dumbbell securely near the chest, or practice without weight. Bend the hips and knees into a shallow squat, then take small sideways steps. Keep the trunk steady and knees aligned with the feet. Take the same number of steps back and stand to rest. Do not rush or force a deep squat.",
+        "target_muscles": [
+          "glutes",
+          "hip abductors",
+          "quadriceps",
+          "core"
+        ],
+        "equipment": "dumbbell",
+        "exercise_type": "strength",
+        "duration_per_rep": "Small controlled steps",
+        "skateboarding_benefit": "Trains leg endurance and coordination with an optional resistance challenge.",
+        "json_file": "weighted_crab_walks.json",
+        "video_file": "weighted_crab_walks",
+        "beginner": "6 steps out and 6 back (1 set; no added weight)",
+        "intermediate": "8 steps out and 8 back (2 sets; optional light weight)",
+        "advanced": "10 steps out and 10 back (2 sets; manageable weight)",
+        "safety_notes": [
+          "The video shows an upright lateral squat walk, not a hands-and-feet reverse-tabletop crawl. Keep the weight light and the floor clear."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "hips",
+          "legs",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Weighted Lunges",
+        "description": "Step into a controlled lunge and return to standing, adding dumbbells only when balanced.",
+        "detailed_description": "Stand with a comfortable stance and take a step forward. Bend both knees to a range you can control while keeping the front foot grounded and knee aligned with the foot. Push through that foot to return to standing or continue carefully into the next walking step. Keep the trunk steady and lower slowly. Use bodyweight or a support while learning.",
+        "target_muscles": [
+          "quadriceps",
+          "glutes",
+          "hamstrings",
+          "core"
+        ],
+        "equipment": "dumbbells",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled lowering and return",
+        "skateboarding_benefit": "Trains single-leg strength and control as general conditioning.",
+        "json_file": "weighted_lunges.json",
+        "video_file": "weighted_lunges",
+        "beginner": "6 reps per side (1 set; no added load while learning)",
+        "intermediate": "8 reps per side (2 sets; manageable resistance)",
+        "advanced": "10 reps per side (2 sets; manageable resistance)",
+        "safety_notes": [
+          "There is no required 90-degree depth or fixed rule that the knee must stay over the ankle. Choose a comfortable step length and range."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Weighted step ups",
+        "description": "Step onto a stable, low platform with controlled ascent and descent; add weight only after bodyweight practice.",
+        "detailed_description": "Face a secure step and place the whole working foot on it. Stand up mainly through that leg without bouncing off the trailing foot. Keep the knee generally aligned with the foot and pelvis level. Lower the trailing foot back to the floor slowly, then return to the start. Choose a height you can control without leaning or pushing off hard.",
+        "target_muscles": [
+          "quadriceps",
+          "glutes",
+          "hamstrings",
+          "calves",
+          "core"
+        ],
+        "equipment": "dumbbells, sturdy step or exercise box",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled step up and slow step down",
+        "skateboarding_benefit": "Trains single-leg strength and control that may support general skating fitness.",
+        "json_file": "weighted_step_ups.json",
+        "video_file": "weighted_step_ups",
+        "beginner": "6 reps per side (1 set; no added load while learning)",
+        "intermediate": "8 reps per side (2 sets; manageable resistance)",
+        "advanced": "10 reps per side (2 sets; manageable resistance)",
+        "safety_notes": [
+          "Do not use a rolling chair or unstable furniture. A higher step is not automatically better; begin below knee height and without weights."
+        ],
+        "source_ids": [
+          "step-up",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "ankles",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Weighted side 2 side abductors",
+        "description": "Shift into alternating lateral lunges from a wide stance, with an optional ball held at the chest.",
+        "detailed_description": "Stand with feet wide enough to shift comfortably. Bend one knee while moving the hips back over that side, keeping the other leg straighter without locking it. Return through the centre and change sides. Keep both feet grounded and the trunk controlled. The demonstration holds a medicine ball at the chest; learn the movement without a weight first.",
+        "target_muscles": [
+          "quadriceps",
+          "glutes",
+          "hip adductors",
+          "core"
+        ],
+        "equipment": "medicine ball",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled side movement and return",
+        "skateboarding_benefit": "Trains lateral hip control and coordination.",
+        "json_file": "weighted_side_to_side_abductors.json",
+        "video_file": "weighted_side_to_side_abductors",
+        "beginner": "6 reps per side (1 set; no added load while learning)",
+        "intermediate": "8 reps per side (2 sets; manageable resistance)",
+        "advanced": "10 reps per side (2 sets; manageable resistance)",
+        "safety_notes": [
+          "Despite the exercise name, the video shows lateral lunges, not standing side-leg raises. Use a smaller range if the knee or groin is uncomfortable."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "legs",
+          "glutes",
+          "hips",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "1 foot balance weight press",
+        "description": "Combine a single-leg stance with light overhead presses only when each movement is comfortable on its own.",
+        "detailed_description": "Stand on a firm floor near a support. Hold light dumbbells at shoulder height and lift one foot slightly. Press under control without leaning back or letting the standing knee collapse inward. Return the weights carefully and set the foot down before switching sides. Use both feet on the floor while learning the press.",
+        "target_muscles": [
+          "glutes",
+          "calves",
+          "shoulders",
+          "triceps",
+          "core"
+        ],
+        "equipment": "dumbbells",
+        "exercise_type": "balance",
+        "duration_per_rep": "Controlled press and lowering",
+        "skateboarding_benefit": "Challenges balance while the arms move; the goal is coordination rather than heavy lifting.",
+        "json_file": "1_foot_balance_weight_press.json",
+        "video_file": "1_foot_balance_weight_press",
+        "beginner": "5 presses per side (1 set; both feet down allowed)",
+        "intermediate": "6 presses per side (2 sets; light weights)",
+        "advanced": "8 presses per side (2 sets; manageable weights)",
+        "safety_notes": [
+          "Use two feet or no weights first. Avoid a load that requires straining or breath-holding."
+        ],
+        "source_ids": [
+          "balance-basics",
+          "exercise-library",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "glutes",
+          "ankles",
+          "upper_body",
+          "core"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Kettle Bell swings",
+        "description": "Use a hip hinge and hip drive for a two-handed swing; the demonstration uses a dumbbell.",
+        "detailed_description": "Learn a comfortable hinge and deadlift first. The clip shows a dumbbell held securely with both hands; a suitable kettlebell is another option. Hinge as the weight moves back between the legs, then drive the hips forward to stand tall and let it float to a comfortable height. Keep the ribs controlled rather than leaning back. Stop by guiding the weight safely down.",
+        "target_muscles": [
+          "glutes",
+          "hamstrings",
+          "core",
+          "forearms"
+        ],
+        "equipment": "kettlebell or suitable fixed-weight dumbbell",
+        "exercise_type": "power",
+        "duration_per_rep": "Controlled hinge with a brisk hip drive",
+        "skateboarding_benefit": "Trains hip-extension power and grip as general conditioning.",
+        "json_file": "kettle_bell_swings.json",
+        "video_file": "kettle_bell_swings",
+        "beginner": "6 controlled deadlifts (1 set) until the swing is learned",
+        "intermediate": "8 swings (2 sets; manageable bell)",
+        "advanced": "10 swings (2 sets; manageable bell)",
+        "safety_notes": [
+          "Get coaching if swings are unfamiliar. Use a secure two-handed grip and equipment designed to stay intact during swings; do not swing an adjustable dumbbell with unsecured plates."
+        ],
+        "source_ids": [
+          "kettlebell-basics",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "glutes",
+          "legs",
+          "core",
+          "upper_body"
+        ]
+      }
+    ],
+    "description": "General leg and hip strength with pressing and trunk-control exercises. Learn each movement before adding resistance.",
+    "guidance": [
+      "Before strength or jumping, warm up with 5–10 minutes of easy movement and a few controlled practice repetitions.",
+      "For a new routine, begin with one set of a few exercises. Add the remaining exercises or an extra set gradually, depending on recovery.",
+      "Rest until breathing and technique are ready for the next set. About 1–2 minutes is a starting point for controlled strength work; allow longer when needed.",
+      "Choose resistance that leaves a few comfortable repetitions in reserve. Progress one variable at a time; a fixed weight is not prescribed by the difficulty label.",
+      "Allow recovery between demanding sessions for the same muscles. Finish with a few minutes of easier movement rather than stopping abruptly."
+    ],
+    "safety_notes": [
+      "These are general fitness suggestions for adults, not rehabilitation or an individual exercise prescription. Get qualified advice if you have an injury, symptoms, or a condition that affects exercise.",
+      "Stop if you feel pain, dizziness, or become unwell. Use a comfortable range and keep breathing; do not push through pain to finish the listed repetitions.",
+      "Difficulty labels are options, not required milestones. Use less resistance, fewer repetitions, a smaller range, or a simpler variation whenever control is difficult.",
+      "Videos may show a more difficult variation. Follow the easier instructions when learning; you do not need to match the demonstrator’s depth, speed, or weight."
+    ],
+    "body_parts": [
+      "legs",
+      "glutes",
+      "hips",
+      "core",
+      "upper_body"
+    ],
+    "training_goals": [
+      "push_power",
+      "higher_pop",
+      "transition_skating"
+    ],
+    "content_revision": 1,
+    "source_ids": [
+      "safe-exercise",
+      "resistance-2026",
+      "balanced-strength",
+      "rest-context"
+    ]
+  },
+  {
+    "name": "Core & Stability",
+    "icon": "figure.core.training",
+    "color": "teal",
+    "exercises": [
+      {
+        "section": "Main",
+        "move": "Side plank dips",
+        "description": "From a side plank, lower and lift the hips through a small range with the shoulder supported.",
+        "detailed_description": "Place the elbow under the shoulder and arrange the legs in a position you can hold. Raise the hips into a side plank, then lower them a short distance and lift back without twisting. Keep the neck comfortable and breathe. Bend the knees and support them on the floor to make the exercise easier.",
+        "target_muscles": [
+          "obliques",
+          "core",
+          "glutes",
+          "shoulders"
+        ],
+        "equipment": "none",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled lowering and lift",
+        "skateboarding_benefit": "Trains lateral trunk endurance and control.",
+        "json_file": "side_plank_dips.json",
+        "video_file": "side_plank_dips",
+        "beginner": "5 dips per side (1 set; knees bent allowed)",
+        "intermediate": "8 dips per side (2 sets)",
+        "advanced": "10 dips per side (2 sets)",
+        "safety_notes": [
+          "Use the bent-knee option first if needed. Stop for shoulder or back pain; greater dip depth is not required."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "core",
+          "glutes",
+          "upper_body"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Banded mountain climbers",
+        "description": "Alternate controlled knee drives from a plank against light band resistance.",
+        "detailed_description": "Place a secure loop band around the feet and begin with hands under shoulders. Draw one knee toward the torso, return the foot, then change sides. Keep the trunk steady and choose a range that does not make the hips sag or lift excessively. Learn the unbanded movement first and use a secure elevated plank surface if needed.",
+        "target_muscles": [
+          "core",
+          "hip flexors",
+          "shoulders"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled knee drive and return",
+        "skateboarding_benefit": "Trains trunk endurance with resisted hip flexion.",
+        "json_file": "banded_mountain_climbers.json",
+        "video_file": "banded_mountain_climbers",
+        "beginner": "10 total knee drives (1 set; no band allowed)",
+        "intermediate": "12 total knee drives (2 sets; light band)",
+        "advanced": "16 total knee drives (2 sets; manageable band)",
+        "safety_notes": [
+          "Stop if the band slips or catches the feet. A stronger band is not a requirement for the advanced option."
+        ],
+        "source_ids": [
+          "exercise-library",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "core",
+          "hips",
+          "upper_body"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Banded Side clams",
+        "description": "Lie on your side and open the top knee against a light band without rolling the pelvis backward.",
+        "detailed_description": "Lie on your side with hips and knees comfortably bent and a loop band above the knees. Keep the feet together as you lift the top knee a small amount. Stop before the pelvis rolls back, then lower slowly. Keep the trunk relaxed and repeat on both sides.",
+        "target_muscles": [
+          "hip abductors",
+          "glutes",
+          "hip rotators"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled opening and lowering",
+        "skateboarding_benefit": "Trains outward hip control with a supported position.",
+        "json_file": "banded_side_clams.json",
+        "video_file": "banded_side_clams",
+        "beginner": "8 reps per side (1 set; no band or light band)",
+        "intermediate": "10 reps per side (2 sets)",
+        "advanced": "12 reps per side (2 sets)",
+        "safety_notes": [
+          "Use no band or a lighter band if you cannot keep the pelvis steady. This exercise alone cannot ensure knee protection."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "hips",
+          "glutes"
+        ]
+      },
+      {
+        "section": "Main",
+        "move": "Adductors with med ball",
+        "description": "Squeeze a ball between the knees while lying on your back; the clip adds a gentle hip bridge.",
+        "detailed_description": "Lie on your back with knees bent and feet supported. Place a comfortable ball between the knees and squeeze it gently while breathing. Release between repetitions. The demonstration adds a small bridge: if you can keep your back and pelvis controlled, lift and lower the hips while maintaining gentle pressure. Begin with the squeeze alone.",
+        "target_muscles": [
+          "hip adductors",
+          "glutes",
+          "hamstrings",
+          "core"
+        ],
+        "equipment": "medicine ball or soft exercise ball",
+        "exercise_type": "strength",
+        "duration_per_rep": "Gentle 3-second squeeze, then release",
+        "skateboarding_benefit": "Trains the inner-thigh muscles as part of general hip conditioning.",
+        "json_file": "adductors_with_med_ball.json",
+        "video_file": "adductors_with_med_ball",
+        "beginner": "6 squeezes (1 set; gentle pressure)",
+        "intermediate": "8 squeezes (2 sets; comfortable pressure)",
+        "advanced": "10 squeezes (2 sets; comfortable pressure)",
+        "safety_notes": [
+          "Ball weight is not the progression for a squeeze. Use comfortable pressure and size; omit the bridge if it causes back discomfort."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "hips",
+          "glutes",
+          "legs",
+          "core"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Sitting bench pigeon and knee hugs",
+        "description": "Use a stable seat for a gentle figure-four stretch and a separate knee-to-chest stretch.",
+        "detailed_description": "Sit on a chair or bench that cannot roll or tip. Cross one ankle over the opposite thigh and hinge forward slightly until the crossed hip feels mild tension. Release, then bring a knee gently toward your chest while keeping your seat stable. Do both positions on each side without pulling on the knee or rounding forcefully.",
+        "target_muscles": [
+          "glutes",
+          "hip rotators"
+        ],
+        "equipment": "sturdy bench or chair",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable hold in each position",
+        "skateboarding_benefit": "Works on posterior hip flexibility in a supported seated position.",
+        "json_file": "sitting_bench_pigeons_and_knee_hugs.json",
+        "video_file": "sitting_bench_pigeons_and_knee_hugs",
+        "beginner": "Hold each position 15 seconds per side (1 hold)",
+        "intermediate": "Hold each position 20 seconds per side (1 hold)",
+        "advanced": "Hold each position 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "Each listed hold applies to each position on each side. Skip the crossed-leg position if it causes knee pain."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "hips"
+        ]
+      }
+    ],
+    "description": "Trunk-control and hip-strength exercises followed by a supported hip stretch.",
+    "guidance": [
+      "Before strength or jumping, warm up with 5–10 minutes of easy movement and a few controlled practice repetitions.",
+      "For a new routine, begin with one set of a few exercises. Add the remaining exercises or an extra set gradually, depending on recovery.",
+      "Rest until breathing and technique are ready for the next set. About 1–2 minutes is a starting point for controlled strength work; allow longer when needed.",
+      "Choose resistance that leaves a few comfortable repetitions in reserve. Progress one variable at a time; a fixed weight is not prescribed by the difficulty label.",
+      "Allow recovery between demanding sessions for the same muscles. Finish with a few minutes of easier movement rather than stopping abruptly."
+    ],
+    "safety_notes": [
+      "These are general fitness suggestions for adults, not rehabilitation or an individual exercise prescription. Get qualified advice if you have an injury, symptoms, or a condition that affects exercise.",
+      "Stop if you feel pain, dizziness, or become unwell. Use a comfortable range and keep breathing; do not push through pain to finish the listed repetitions.",
+      "Difficulty labels are options, not required milestones. Use less resistance, fewer repetitions, a smaller range, or a simpler variation whenever control is difficult.",
+      "Videos may show a more difficult variation. Follow the easier instructions when learning; you do not need to match the demonstrator’s depth, speed, or weight."
+    ],
+    "body_parts": [
+      "core",
+      "hips",
+      "glutes"
+    ],
+    "training_goals": [
+      "manuals",
+      "board_control",
+      "360s"
+    ],
+    "content_revision": 1,
+    "source_ids": [
+      "safe-exercise",
+      "resistance-2026",
+      "balanced-strength",
+      "rest-context"
+    ]
+  },
+  {
+    "name": "Pre-Skate Warm-Up",
+    "icon": "figure.skateboarding",
+    "color": "green",
+    "exercises": [
+      {
+        "section": "Warm-up",
+        "move": "Ankle circles",
+        "description": "Lift one foot and make small, smooth ankle circles in both directions.",
+        "detailed_description": "Sit down or hold a stable support if standing. Keep the lower leg still while circling the foot slowly. Use a comfortable range rather than forcing the end of the movement. Reverse direction, then change feet. The circles should be easy and controlled.",
+        "target_muscles": [
+          "calves",
+          "shin muscles",
+          "ankle stabilizers"
+        ],
+        "equipment": "none",
+        "exercise_type": "mobility",
+        "duration_per_rep": "Slow, smooth circles",
+        "skateboarding_benefit": "Practices ankle motion before or after activity; it does not replace skating skill practice.",
+        "json_file": "ankle_circles.json",
+        "video_file": "ankle_circles",
+        "beginner": "6 circles each direction per foot (1 set)",
+        "intermediate": "8 circles each direction per foot (1 set)",
+        "advanced": "10 circles each direction per foot (1 set)",
+        "safety_notes": [
+          "Sitting is a useful option if balancing is difficult. Do not use circles to push through a painful or swollen ankle."
+        ],
+        "source_ids": [
+          "ankle-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "ankles"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Ankle rocks",
+        "description": "Alternate gentle heel and toe lifts while holding support if needed.",
+        "detailed_description": "Stand with feet comfortably apart and knees soft. Raise the heels a small amount, then lower them. Gently lift the toes while the heels stay on the floor, then return. Keep the movement slow and avoid rocking so far that you lose balance. A seated version is an easier option.",
+        "target_muscles": [
+          "calves",
+          "shin muscles"
+        ],
+        "equipment": "none",
+        "exercise_type": "mobility",
+        "duration_per_rep": "Slow controlled rocking",
+        "skateboarding_benefit": "Practices ankle motion and lower-leg control before activity.",
+        "json_file": "ankle_rocks.json",
+        "video_file": "ankle_rocks",
+        "beginner": "6 forward-and-back rocks (1 set)",
+        "intermediate": "8 forward-and-back rocks (1 set)",
+        "advanced": "10 forward-and-back rocks (1 set)",
+        "safety_notes": [
+          "Use a stable support or sit down. Avoid forcing the highest possible heel or toe lift."
+        ],
+        "source_ids": [
+          "ankle-conditioning",
+          "balance-basics"
+        ],
+        "body_parts": [
+          "ankles"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Standing weight shifts",
+        "description": "On a firm floor, shift weight slowly between your feet in a comfortable stance.",
+        "detailed_description": "Stand with a soft knee bend and both feet grounded. Shift a little more weight onto one leg without lifting the other foot, then move back through the centre and to the other side. Keep the trunk controlled and make the shifts smooth. Use a stable support if needed.",
+        "target_muscles": [
+          "glutes",
+          "calves",
+          "hip abductors",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "balance",
+        "duration_per_rep": "Slow controlled weight shifts",
+        "skateboarding_benefit": "Practices weight transfer as a general balance skill.",
+        "json_file": "standing_weight_shifts.json",
+        "video_file": "standing_weight_shifts",
+        "beginner": "6 shifts each way (1 set)",
+        "intermediate": "8 shifts each way (1 set)",
+        "advanced": "10 shifts each way (1 set)",
+        "safety_notes": [
+          "Practice on the floor, not a freely rolling skateboard. Avoid sudden shifts or reaching beyond your balance."
+        ],
+        "source_ids": [
+          "balance-basics",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "ankles",
+          "hips",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Knee hug turns",
+        "description": "Lie on your back, draw one knee toward you, and make a small comfortable turn through that hip.",
+        "detailed_description": "Lie on your back with the head supported. Draw one knee toward the torso, supporting the thigh or shin without pressing on the knee joint. Guide the bent leg gently across and outward through a small comfortable hip range, then return and switch sides. Let the movement stay easy; do not force the knee or twist the back.",
+        "target_muscles": [
+          "glutes",
+          "hip rotators",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "mobility",
+        "duration_per_rep": "Slow lift, release, and controlled turn",
+        "skateboarding_benefit": "Practices hip motion and coordination; it does not teach the mechanics of rotational tricks.",
+        "json_file": "knee_hug_turns.json",
+        "video_file": "knee_hug_turns",
+        "beginner": "6 reps per side (1 set)",
+        "intermediate": "8 reps per side (1 set)",
+        "advanced": "10 reps per side (1 set)",
+        "safety_notes": [
+          "The video demonstrates a lying movement, not a standing pivot. Keep the head relaxed; use a simple knee-to-chest movement if turning is uncomfortable."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "balance-basics"
+        ],
+        "body_parts": [
+          "glutes",
+          "hips",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Single leg board stance",
+        "description": "Practice a steady single-leg stance on the floor with a soft standing knee.",
+        "detailed_description": "Stand on a firm, non-slip floor near a stable support. Shift onto one foot, keep that knee slightly bent, and lift the other foot. Use a small hip hinge only if it stays comfortable and controlled. Put the free foot down before losing balance. The demonstration is floor-based; no board is required.",
+        "target_muscles": [
+          "glutes",
+          "calves",
+          "ankle stabilizers",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "balance",
+        "duration_per_rep": "Short steady hold",
+        "skateboarding_benefit": "Practices balance on the chosen surface; transfer to a moving skateboard is not automatic.",
+        "json_file": "single_leg_board_stance.json",
+        "video_file": "single_leg_board_stance",
+        "beginner": "Hold 10 seconds per leg (1 set; support allowed)",
+        "intermediate": "Hold 15 seconds per leg (1 set)",
+        "advanced": "Hold 20 seconds per leg (1 set)",
+        "safety_notes": [
+          "Despite the exercise name, the clip shows floor balance. Do not attempt this on a freely rolling skateboard. Use hand or toe support while learning."
+        ],
+        "source_ids": [
+          "balance-basics",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "ankles",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Ice skaters",
+        "description": "Step or make a small lateral bound from one foot to the other and settle each landing.",
+        "detailed_description": "Begin with small side steps. When those are comfortable, use a short sideways bound to the opposite foot. Bend the landing hip and knee and regain balance before returning. The free foot can touch down for support. Keep enough space around you and choose a distance you can control.",
+        "target_muscles": [
+          "glutes",
+          "quadriceps",
+          "calves",
+          "hip abductors",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "power",
+        "duration_per_rep": "Small step or bound, then settle",
+        "skateboarding_benefit": "Trains lateral movement and landing control. It does not reproduce skateboard pumping mechanics.",
+        "json_file": "ice_skaters.json",
+        "video_file": "ice_skaters",
+        "beginner": "5 side steps each way (1 set)",
+        "intermediate": "5 small bounds each way (1 set)",
+        "advanced": "6 controlled bounds each way (1 set)",
+        "safety_notes": [
+          "For a warm-up, keep this easy and optional. Use stepping instead of jumping when tired or unfamiliar with the drill."
+        ],
+        "source_ids": [
+          "plyometric-principles",
+          "lateral-jump"
+        ],
+        "body_parts": [
+          "glutes",
+          "legs",
+          "ankles",
+          "hips",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Single leg bounds",
+        "description": "Travel forward with small high-knee bounds, keeping the landings controlled and resetting between short passes.",
+        "detailed_description": "On a clear, level surface, push from one foot while driving the opposite knee upward. Use a short, manageable bound rather than chasing distance. Bend the landing hip and knee to absorb contact, and regain control before continuing. The demonstration travels across the floor and uses walking resets. Start with marching or step-and-hold movements before adding flight.",
+        "target_muscles": [
+          "glutes",
+          "quadriceps",
+          "calves",
+          "core"
+        ],
+        "equipment": "none",
+        "exercise_type": "power",
+        "duration_per_rep": "Short hop, settle the landing, reset",
+        "skateboarding_benefit": "Trains single-leg landing control as a conditioning drill.",
+        "json_file": "single_leg_bounds.json",
+        "video_file": "single_leg_bounds",
+        "beginner": "6 marching steps to a balance hold (1 set; no jumping)",
+        "intermediate": "6 small bounds total (1 set; only if controlled)",
+        "advanced": "8 controlled bounds total (1 set)",
+        "safety_notes": [
+          "Optional advanced warm-up drill. Give yourself clear space and reset between passes. Do not force repeated same-leg hops, maximum distance, or rapid rebounds."
+        ],
+        "source_ids": [
+          "plyometric-principles",
+          "lateral-jump"
+        ],
+        "body_parts": [
+          "glutes",
+          "legs",
+          "ankles",
+          "core"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Lateral banded walk",
+        "description": "Take small sideways steps with a loop band above your knees and a comfortable knee bend.",
+        "detailed_description": "Stand with feet apart so the band is lightly tensioned. Bend your hips and knees slightly, then step sideways without tipping the trunk. Bring the trailing foot in under control without letting the band pull the knees together. Keep knees generally aligned with the feet. Take the same number of steps back.",
+        "target_muscles": [
+          "hip abductors",
+          "glutes",
+          "quadriceps"
+        ],
+        "equipment": "resistance band",
+        "exercise_type": "strength",
+        "duration_per_rep": "Small, controlled steps",
+        "skateboarding_benefit": "Trains lateral hip strength and control relevant to general balance demands.",
+        "json_file": "lateral_banded_walk.json",
+        "video_file": "lateral_banded_walk",
+        "beginner": "6 steps each way (1 set; light band)",
+        "intermediate": "8 steps each way (1 set)",
+        "advanced": "10 steps each way (1 set)",
+        "safety_notes": [
+          "Keep steps small. Use a lighter band if the knees collapse inward or you have to drag the feet."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "resistance-2026"
+        ],
+        "body_parts": [
+          "hips",
+          "glutes",
+          "legs"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Calf raises",
+        "description": "Raise and lower your heels slowly while keeping the ankles aligned over your feet.",
+        "detailed_description": "Stand on the floor with feet comfortably apart and a support nearby. Rise onto the balls of the feet without rolling the ankles outward. Pause briefly, then lower the heels smoothly. Keep the knees comfortable and avoid bouncing. Use support for balance rather than pulling yourself upward.",
+        "target_muscles": [
+          "calves"
+        ],
+        "equipment": "none",
+        "exercise_type": "strength",
+        "duration_per_rep": "Controlled rise, brief pause, slow lowering",
+        "skateboarding_benefit": "Trains calf strength and lower-leg control.",
+        "json_file": "calf_raises.json",
+        "video_file": "calf_raises",
+        "beginner": "8 reps (1 set)",
+        "intermediate": "10 reps (1 set)",
+        "advanced": "12 reps (1 set)",
+        "safety_notes": [
+          "Use a comfortable range. Stop for calf, Achilles, or ankle pain."
+        ],
+        "source_ids": [
+          "ankle-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "ankles"
+        ]
+      },
+      {
+        "section": "Warm-up",
+        "move": "Balance board tilts",
+        "description": "With both feet on a secured balance board, make small controlled tilts while support is within reach.",
+        "detailed_description": "Set up the board on a level, non-slip surface following its instructions. Stand with both feet planted and knees soft. Use a stable support and shift weight slightly to tilt the board, then return toward the centre. Keep tilts small enough to remain controlled. Step off safely before fatigue or loss of balance.",
+        "target_muscles": [
+          "calves",
+          "ankle stabilizers",
+          "glutes",
+          "core"
+        ],
+        "equipment": "balance board",
+        "exercise_type": "balance",
+        "duration_per_rep": "Small tilt and controlled return",
+        "skateboarding_benefit": "Practices balance and weight transfer on that board; it is not a substitute for skating practice.",
+        "json_file": "balance_board_tilts.json",
+        "video_file": "balance_board_tilts",
+        "beginner": "5 floor weight shifts each way (1 set; no board)",
+        "intermediate": "6 small tilts each way (1 set; support allowed)",
+        "advanced": "8 small tilts each way (1 set)",
+        "safety_notes": [
+          "Use standing weight shifts on the floor instead if you are new to balance training. Do not use a freely rolling skateboard."
+        ],
+        "source_ids": [
+          "balance-basics",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "ankles",
+          "glutes",
+          "core"
+        ]
+      }
+    ],
+    "description": "A selection of easy ankle, hip, and balance drills to prepare for activity without creating fatigue.",
+    "guidance": [
+      "Start with 5–10 minutes of easy movement, then choose a few drills that feel useful. You do not need to complete every drill before skating.",
+      "Use one easy set and rest as needed. Keep enough energy for the skating session.",
+      "Jumping and balance-board variations are optional. Use steps and floor balance when learning, and increase the challenge only while control stays comfortable.",
+      "No warm-up can guarantee protection from falls or injuries. Use suitable skateboarding protective equipment and practice within your skill level."
+    ],
+    "safety_notes": [
+      "These are general fitness suggestions for adults, not rehabilitation or an individual exercise prescription. Get qualified advice if you have an injury, symptoms, or a condition that affects exercise.",
+      "Stop if you feel pain, dizziness, or become unwell. Use a comfortable range and keep breathing; do not push through pain to finish the listed repetitions.",
+      "Difficulty labels are options, not required milestones. Use less resistance, fewer repetitions, a smaller range, or a simpler variation whenever control is difficult.",
+      "Videos may show a more difficult variation. Follow the easier instructions when learning; you do not need to match the demonstrator’s depth, speed, or weight."
+    ],
+    "body_parts": [
+      "ankles",
+      "hips",
+      "legs",
+      "glutes",
+      "core"
+    ],
+    "training_goals": [
+      "injury_prevention",
+      "landing_stability",
+      "board_control"
+    ],
+    "content_revision": 1,
+    "source_ids": [
+      "safe-exercise",
+      "resistance-2026",
+      "balanced-strength",
+      "plyometric-principles"
+    ]
+  },
+  {
+    "name": "Post-Skate Cool-Down",
+    "icon": "figure.cooldown",
+    "color": "cyan",
+    "exercises": [
+      {
+        "section": "Cool-down",
+        "move": "Calf wall stretch",
+        "description": "Use a wall for support while gently stretching the calf with the heel supported.",
+        "detailed_description": "Face a wall and support yourself with your hands. Place the ball of one foot against the wall with the heel resting on the floor, as shown. Keep that knee comfortably straight without locking it. Move toward the wall only until you feel mild calf tension. If this setup is uncomfortable, use a rear-leg calf stretch with both feet flat instead.",
+        "target_muscles": [
+          "calves"
+        ],
+        "equipment": "wall",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable sustained hold",
+        "skateboarding_benefit": "Works on calf flexibility and comfortable ankle range of motion.",
+        "json_file": "calf_wall_stretch.json",
+        "video_file": "calf_wall_stretch",
+        "beginner": "Hold 15 seconds per side (1 hold)",
+        "intermediate": "Hold 20 seconds per side (1 hold)",
+        "advanced": "Hold 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "Use mild tension, not a strong or painful pull. Do not bounce or force pressure through the Achilles tendon."
+        ],
+        "source_ids": [
+          "ankle-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "ankles"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Calf and ankle stretch",
+        "description": "In a split stance, gently bend the rear knee while keeping the rear heel grounded.",
+        "detailed_description": "Stand with one foot forward and one behind, with support within reach. Bend the rear knee slightly and lower only until there is comfortable tension in the lower calf. Keep the rear heel grounded and the foot aligned. Hold without bouncing, then rise slowly and switch legs. A small range is enough.",
+        "target_muscles": [
+          "calves"
+        ],
+        "equipment": "none",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable sustained hold",
+        "skateboarding_benefit": "Works on calf flexibility and comfortable ankle range after activity.",
+        "json_file": "calf_and_ankle_stretch.json",
+        "video_file": "calf_and_ankle_stretch",
+        "beginner": "Hold 15 seconds per side (1 hold)",
+        "intermediate": "Hold 20 seconds per side (1 hold)",
+        "advanced": "Hold 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "The video shows a standing bent-knee calf stretch. Do not force heel contact or work through Achilles or ankle pain."
+        ],
+        "source_ids": [
+          "ankle-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "ankles"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Hip flexor stretch",
+        "description": "Use a comfortable split stance or half-kneeling position to stretch the front of the rear hip.",
+        "detailed_description": "Place one foot forward and the other leg behind in a supported lunge or half-kneeling position. Keep the ribs over the pelvis and gently tuck the pelvis before shifting a small amount forward. Look for mild tension at the front of the rear hip rather than arching your lower back. Release slowly and change sides.",
+        "target_muscles": [
+          "hip flexors"
+        ],
+        "equipment": "none",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable sustained hold",
+        "skateboarding_benefit": "Works on comfortable front-of-hip flexibility.",
+        "json_file": "hip_flexor_stretch.json",
+        "video_file": "hip_flexor_stretch",
+        "beginner": "Hold 15 seconds per side (1 hold)",
+        "intermediate": "Hold 20 seconds per side (1 hold)",
+        "advanced": "Hold 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "Pad the rear knee if kneeling. Do not force a deep lunge or stretch through back or groin pain."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "hips"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Standing crossed-leg hamstring",
+        "description": "Cross your feet lightly and hinge forward only to a comfortable hamstring stretch.",
+        "detailed_description": "Stand beside a support with one foot lightly crossed in front of the other. Keep the knees soft and hinge from the hips, using a small range. Stop when you feel mild tension at the back of the legs; the location can vary with stance. Return upright slowly and swap the crossing position. A seated or lying stretch is an option if balance is difficult.",
+        "target_muscles": [
+          "hamstrings"
+        ],
+        "equipment": "none",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable sustained hold",
+        "skateboarding_benefit": "Works on hamstring flexibility; the crossing stance also requires balance.",
+        "json_file": "standing_crossed_leg_hamstring.json",
+        "video_file": "standing_crossed_leg_hamstring",
+        "beginner": "Hold 15 seconds per side (1 hold)",
+        "intermediate": "Hold 20 seconds per side (1 hold)",
+        "advanced": "Hold 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "Do not force a locked knee, round down to reach the floor, or assume the front leg alone is being stretched."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "legs"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Flamingo stretch",
+        "description": "Hold a supported standing quadriceps stretch without pulling the knee behind you.",
+        "detailed_description": "Stand beside a stable support. Bend one knee and gently hold the ankle or foot behind you, bringing the heel toward the buttock only as far as comfortable. Keep the knees near each other and the ribs over the pelvis. Breathe during the hold and release slowly before changing sides.",
+        "target_muscles": [
+          "quadriceps"
+        ],
+        "equipment": "none",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable sustained hold",
+        "skateboarding_benefit": "Works on front-of-thigh flexibility after activity.",
+        "json_file": "flamingo_stretch.json",
+        "video_file": "flamingo_stretch",
+        "beginner": "Hold 15 seconds per side (1 hold)",
+        "intermediate": "Hold 20 seconds per side (1 hold)",
+        "advanced": "Hold 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "Use hand support. Do not pull hard on the foot, arch the back, or force a painful knee bend."
+        ],
+        "source_ids": [
+          "knee-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "legs"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Figure-four stretch",
+        "description": "Cross one ankle over the opposite thigh and gently bring the supporting thigh toward you.",
+        "detailed_description": "Lie on your back with knees bent. Rest one ankle on the opposite thigh above the knee. Support the uncrossed thigh and draw it toward you until you feel a comfortable stretch around the crossed hip. Keep the head relaxed and avoid pressing down on the crossed knee. Release slowly and change sides.",
+        "target_muscles": [
+          "glutes",
+          "hip rotators"
+        ],
+        "equipment": "none",
+        "exercise_type": "stretch",
+        "duration_per_rep": "Comfortable sustained hold",
+        "skateboarding_benefit": "Works on posterior hip flexibility; it does not establish or restore a measured stance imbalance.",
+        "json_file": "figure_four_stretch.json",
+        "video_file": "figure_four_stretch",
+        "beginner": "Hold 15 seconds per side (1 hold)",
+        "intermediate": "Hold 20 seconds per side (1 hold)",
+        "advanced": "Hold 30 seconds per side (1 hold)",
+        "safety_notes": [
+          "The primary stretch is around the glutes and hip rotators, not a direct stretch of the hip flexors or IT band. Stop for knee or groin pain."
+        ],
+        "source_ids": [
+          "hip-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "glutes",
+          "hips"
+        ]
+      },
+      {
+        "section": "Cool-down",
+        "move": "Ankle circles",
+        "description": "Lift one foot and make small, smooth ankle circles in both directions.",
+        "detailed_description": "Sit down or hold a stable support if standing. Keep the lower leg still while circling the foot slowly. Use a comfortable range rather than forcing the end of the movement. Reverse direction, then change feet. The circles should be easy and controlled.",
+        "target_muscles": [
+          "calves",
+          "shin muscles",
+          "ankle stabilizers"
+        ],
+        "equipment": "none",
+        "exercise_type": "mobility",
+        "duration_per_rep": "Slow, smooth circles",
+        "skateboarding_benefit": "Practices ankle motion before or after activity; it does not replace skating skill practice.",
+        "json_file": "ankle_circles.json",
+        "video_file": "ankle_circles",
+        "beginner": "6 circles each direction per foot (1 set)",
+        "intermediate": "8 circles each direction per foot (1 set)",
+        "advanced": "10 circles each direction per foot (1 set)",
+        "safety_notes": [
+          "Sitting is a useful option if balancing is difficult. Do not use circles to push through a painful or swollen ankle."
+        ],
+        "source_ids": [
+          "ankle-conditioning",
+          "safe-exercise"
+        ],
+        "body_parts": [
+          "ankles"
+        ]
+      }
+    ],
+    "description": "Comfortable lower-body stretches and gentle ankle movement after activity.",
+    "guidance": [
+      "First slow down with 5–10 minutes of easy movement as tolerated, then choose comfortable stretches.",
+      "Use mild tension rather than pain, avoid bouncing, and breathe normally. Longer or deeper stretching is not automatically better.",
+      "These drills can be used for flexibility and relaxation; they do not guarantee less soreness, faster healing, or prevention of injury."
+    ],
+    "safety_notes": [
+      "These are general fitness suggestions for adults, not rehabilitation or an individual exercise prescription. Get qualified advice if you have an injury, symptoms, or a condition that affects exercise.",
+      "Stop if you feel pain, dizziness, or become unwell. Use a comfortable range and keep breathing; do not push through pain to finish the listed repetitions.",
+      "Difficulty labels are options, not required milestones. Use less resistance, fewer repetitions, a smaller range, or a simpler variation whenever control is difficult.",
+      "Videos may show a more difficult variation. Follow the easier instructions when learning; you do not need to match the demonstrator’s depth, speed, or weight."
+    ],
+    "body_parts": [
+      "ankles",
+      "hips",
+      "legs",
+      "glutes"
+    ],
+    "training_goals": [
+      "injury_prevention"
+    ],
+    "content_revision": 1,
+    "source_ids": [
+      "safe-exercise",
+      "resistance-2026",
+      "balanced-strength"
+    ]
+  }
+]

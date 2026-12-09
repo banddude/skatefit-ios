@@ -61,7 +61,6 @@ struct skatefitApp: App {
                 .onAppear {
                     Task {
                         await contentManager.initializeContent()
-                        contentManager.downloadAllVideos()
 
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                             withAnimation {

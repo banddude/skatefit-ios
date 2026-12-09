@@ -2,12 +2,26 @@ import SwiftUI
 
 struct WorkoutDetailView: View {
     let workoutName: String
-    let difficulty: WorkoutDifficulty
     let exercises: [WorkoutExercise]
+    let workout: WorkoutContainer?
+    // Difficulty is intentionally seeded once for this presented detail screen.
+    @State private var difficulty: WorkoutDifficulty
+
+    init(workoutName: String, difficulty: WorkoutDifficulty, exercises: [WorkoutExercise], workout: WorkoutContainer? = nil) {
+        self.workoutName = workoutName
+        self.exercises = exercises
+        self.workout = workout
+        _difficulty = State(initialValue: difficulty)
+    }
+
+    private var resolvedWorkout: WorkoutContainer {
+        workout ?? WorkoutContainer(name: workoutName, exercises: exercises)
+    }
 
     private struct WorkoutPresentation: Identifiable {
         let id = UUID()
         let exerciseIndex: Int
+        var recordSession = false
     }
 
     @State private var workoutPresentation: WorkoutPresentation?
@@ -17,13 +31,25 @@ struct WorkoutDetailView: View {
     }
 
     private var sections: [String] {
-        ["Warm-up", "Main", "Cool-down"].filter { exercisesBySection[$0] != nil }
+        let standard = ["Warm-up", "Main", "Cool-down"].filter { exercisesBySection[$0] != nil }
+        var seen = Set(standard)
+        return standard + exercises.map(\.section).filter { seen.insert($0).inserted }
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 headerCard
+                preparationCard
+
+                VStack(alignment: .leading, spacing: 8) {
+                    WorkoutDownloadControls(workout: resolvedWorkout)
+                    NavigationLink { WorkoutDownloadsView() } label: {
+                        Label("Manage Downloads and Storage", systemImage: "folder")
+                    }
+                    Text("Instructions are available offline. Video downloads use data and device storage.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }.padding(.horizontal)
 
                 ForEach(sections, id: \.self) { section in
                     VStack(alignment: .leading, spacing: 12) {
@@ -42,7 +68,7 @@ struct WorkoutDetailView: View {
                             ForEach(exercisesBySection[section] ?? []) { exercise in
                                 Button {
                                     if let exerciseIndex = exercises.firstIndex(where: {
-                                        $0.move == exercise.move && $0.section == exercise.section
+                                        $0.id == exercise.id
                                     }) {
                                         workoutPresentation = WorkoutPresentation(exerciseIndex: exerciseIndex)
                                     }
@@ -71,7 +97,9 @@ struct WorkoutDetailView: View {
                 workoutName: workoutName,
                 difficulty: difficulty,
                 exercises: exercises,
-                startingIndex: presentation.exerciseIndex
+                startingIndex: presentation.exerciseIndex,
+                workoutID: resolvedWorkout.libraryID,
+                recordSession: presentation.recordSession
             )
         }
     }
@@ -102,18 +130,18 @@ struct WorkoutDetailView: View {
 
                 Spacer()
 
-                Label("\(totalDuration) min", systemImage: "clock")
-                    .font(.caption.weight(.medium))
-                    .foregroundColor(.secondary)
-                    .padding(.horizontal, 9)
-                    .padding(.vertical, 6)
-                    .background(Color(.tertiarySystemGroupedBackground))
-                    .clipShape(Capsule())
-                    .accessibilityElement(children: .combine)
+
             }
 
+            Picker("Difficulty", selection: $difficulty) {
+                ForEach(WorkoutDifficulty.allCases, id: \.self) { option in
+                    Text(option.displayName).tag(option)
+                }
+            }
+            .pickerStyle(.segmented)
+
             Button {
-                workoutPresentation = WorkoutPresentation(exerciseIndex: 0)
+                workoutPresentation = WorkoutPresentation(exerciseIndex: 0, recordSession: true)
             } label: {
                 Label("Start Workout", systemImage: "play.fill")
                     .font(.body.weight(.semibold))
@@ -122,6 +150,7 @@ struct WorkoutDetailView: View {
             }
             .buttonStyle(.borderedProminent)
             .disabled(exercises.isEmpty)
+            .accessibilityIdentifier("start-workout")
         }
         .padding(16)
         .background(Color(.secondarySystemGroupedBackground))
@@ -133,14 +162,27 @@ struct WorkoutDetailView: View {
         .padding(.horizontal)
     }
 
-    private var totalDuration: Int {
-        let warmupCount = exercisesBySection["Warm-up"]?.count ?? 0
-        let mainCount = exercisesBySection["Main"]?.count ?? 0
-        let cooldownCount = exercisesBySection["Cool-down"]?.count ?? 0
-        return (warmupCount * 2) + (mainCount * 3) + (cooldownCount * 2)
+    private var preparationCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let description = workout?.description { Text(description).font(.body) }
+            if resolvedWorkout.equipmentKnown {
+                Label(resolvedWorkout.requiredEquipment.isEmpty ? "No equipment required" : resolvedWorkout.requiredEquipment.joined(separator: ", "), systemImage: "dumbbell")
+                    .font(.subheadline)
+            }
+            ForEach(workout?.guidance ?? [], id: \.self) { note in
+                Label(note, systemImage: "info.circle").font(.subheadline)
+            }
+            ForEach(workout?.safetyNotes ?? [], id: \.self) { note in
+                Label(note, systemImage: "exclamationmark.triangle").font(.subheadline)
+            }
+            Text("Choose a manageable level and allow time for rests. Session history records the time you confirm, not video length or a fixed workout estimate.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(.horizontal)
     }
 
     private var workoutIcon: String {
+        if let workout { return workout.workoutIcon }
         switch workoutName {
         case "Full Body Workout": return "figure.strengthtraining.traditional"
         case "Mobility & Activation": return "figure.flexibility"
@@ -151,6 +193,7 @@ struct WorkoutDetailView: View {
     }
 
     private var workoutIdentityColor: Color {
+        if let workout { return workout.workoutColor }
         switch workoutName {
         case "Full Body Workout": return .cyan
         case "Mobility & Activation": return .orange

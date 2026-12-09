@@ -62,7 +62,7 @@ enum WorkoutTrainingGoal: String, CaseIterable, Hashable, Identifiable {
         case .landingStability: return "Landing Stability"
         case .pushPower: return "Push Power"
         case .boardControl: return "Board Control"
-        case .injuryPrevention: return "Injury Prevention"
+        case .injuryPrevention: return "Movement Preparation"
         }
     }
 
@@ -81,29 +81,74 @@ enum WorkoutTrainingGoal: String, CaseIterable, Hashable, Identifiable {
     }
 }
 
+enum WorkoutSortOrder: String, CaseIterable, Identifiable {
+    case catalog = "Catalog Order"
+    case name = "Name"
+    case fewestExercises = "Fewest Exercises"
+    case mostExercises = "Most Exercises"
+    var id: String { rawValue }
+
+    func apply(to workouts: [WorkoutContainer]) -> [WorkoutContainer] {
+        switch self {
+        case .catalog: return workouts
+        case .name: return workouts.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        case .fewestExercises: return workouts.enumerated().sorted {
+            $0.element.exercises.count == $1.element.exercises.count ? $0.offset < $1.offset : $0.element.exercises.count < $1.element.exercises.count
+        }.map(\.element)
+        case .mostExercises: return workouts.enumerated().sorted {
+            $0.element.exercises.count == $1.element.exercises.count ? $0.offset < $1.offset : $0.element.exercises.count > $1.element.exercises.count
+        }.map(\.element)
+        }
+    }
+}
+
 struct WorkoutFilter: Equatable {
     var query = ""
     var bodyParts: Set<WorkoutBodyPart> = []
     var trainingGoals: Set<WorkoutTrainingGoal> = []
+    var availableEquipment: Set<String> = []
+    var bodyweightOnly = false
+    var sortOrder: WorkoutSortOrder = .catalog
 
     var hasActiveFilters: Bool {
         !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             || !bodyParts.isEmpty
-            || !trainingGoals.isEmpty
+            || !trainingGoals.isEmpty || !availableEquipment.isEmpty || bodyweightOnly
     }
 
     func matches(_ workout: WorkoutContainer) -> Bool {
         let search = query.trimmingCharacters(in: .whitespacesAndNewlines)
         let matchesSearch = search.isEmpty
             || workout.name.localizedStandardContains(search)
-            || workout.exercises.contains { $0.move.localizedStandardContains(search) }
+            || (workout.description?.localizedStandardContains(search) ?? false)
+            || workout.exercises.contains {
+                $0.move.localizedStandardContains(search) || $0.description.localizedStandardContains(search)
+                || ($0.skateboardingBenefit?.localizedStandardContains(search) ?? false)
+            }
         let matchesBodyParts = bodyParts.isEmpty || !bodyParts.isDisjoint(with: workout.resolvedBodyParts)
         let matchesGoals = trainingGoals.isEmpty || !trainingGoals.isDisjoint(with: workout.resolvedTrainingGoals)
-        return matchesSearch && matchesBodyParts && matchesGoals
+        let matchesEquipment: Bool
+        if bodyweightOnly {
+            matchesEquipment = workout.equipmentKnown && workout.requiredEquipment.isEmpty
+        } else if !availableEquipment.isEmpty {
+            matchesEquipment = workout.equipmentKnown && Set(workout.requiredEquipment).isSubset(of: availableEquipment)
+        } else { matchesEquipment = true }
+        return matchesSearch && matchesBodyParts && matchesGoals && matchesEquipment
     }
 }
 
+extension WorkoutExercise {
+    var requiredEquipment: [String] {
+        (equipment ?? "").split(separator: ",").map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+            .filter { !$0.isEmpty && !["none", "bodyweight", "no equipment"].contains($0) }
+    }
+    var equipmentKnown: Bool { !(equipment ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+}
+
 extension WorkoutContainer {
+    var requiredEquipment: [String] { Set(exercises.flatMap(\.requiredEquipment)).sorted() }
+    var equipmentKnown: Bool { !exercises.isEmpty && exercises.allSatisfy(\.equipmentKnown) }
+
     var resolvedBodyParts: Set<WorkoutBodyPart> {
         if let bodyParts {
             return Set(bodyParts.compactMap(WorkoutBodyPart.fromMetadata))
