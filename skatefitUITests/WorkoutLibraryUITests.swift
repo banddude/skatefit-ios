@@ -80,6 +80,16 @@ final class WorkoutLibraryUITests: XCTestCase {
 
         let coreEntry = app.buttons["playlist-entry-id:ui-core-stability"]
         XCTAssertTrue(coreEntry.waitForExistence(timeout: 3))
+
+        app.buttons["edit-playlist"].tap()
+        let reorderButtons = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Reorder"))
+        XCTAssertTrue(reorderButtons.firstMatch.waitForExistence(timeout: 3))
+        XCTAssertEqual(reorderButtons.count, 2)
+        let firstHandle = reorderButtons.element(boundBy: 0).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1))
+        let secondHandle = reorderButtons.element(boundBy: 1).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        secondHandle.press(forDuration: 0.5, thenDragTo: firstHandle)
+        app.buttons["edit-playlist"].tap()
+        XCTAssertLessThan(coreEntry.frame.minY, popEntry.frame.minY)
         capture(app, name: "Custom ordered workout playlist")
 
         app.terminate()
@@ -89,6 +99,7 @@ final class WorkoutLibraryUITests: XCTestCase {
         app.staticTexts["Morning Routine"].tap()
         XCTAssertTrue(popEntry.waitForExistence(timeout: 3))
         XCTAssertTrue(coreEntry.exists)
+        XCTAssertLessThan(coreEntry.frame.minY, popEntry.frame.minY)
 
         coreEntry.swipeLeft()
         app.buttons["Delete"].tap()
