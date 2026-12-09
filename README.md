@@ -69,6 +69,13 @@ The test suites cover discovery/library behavior, reviewed offline content,
 cache and download validation, playback lifecycle, session timing and local
 history, HealthKit authorization/export failures, and native user flows.
 
+The [iOS GitHub workflow](.github/workflows/ios.yml) resolves the playback fixtures,
+boots an available iPhone simulator on a hosted Mac, and runs the shared scheme's
+unit and interface tests without production signing. It preserves the test log
+and Xcode result bundle as a downloadable artifact for 14 days. The simulator
+bootstrap and test action have explicit time limits, and test diagnostics are
+disabled to avoid prolonged collection after a failed assertion.
+
 ## Release validation
 
 Use the existing app identifier and a provisioning profile with HealthKit enabled

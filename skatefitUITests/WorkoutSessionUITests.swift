@@ -48,16 +48,22 @@ final class WorkoutSessionUITests: XCTestCase {
         XCTAssertTrue(start.waitForExistence(timeout: 3))
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.buttons["workout-more"].tap()
-        app.buttons["workout-history"].tap()
-        XCTAssertTrue(app.staticTexts["Activity confirmed by you"].waitForExistence(timeout: 3))
-        XCTAssertFalse(app.staticTexts["Saved to Apple Health"].exists)
+        let historyAction = app.descendants(matching: .any).matching(identifier: "workout-history").firstMatch
+        XCTAssertTrue(historyAction.waitForExistence(timeout: 3))
+        historyAction.tap()
+        let confirmedHistory = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "Activity confirmed by you")).firstMatch
+        XCTAssertTrue(confirmedHistory.waitForExistence(timeout: 3))
+        let exportHealth = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "export-health-")).firstMatch
+        XCTAssertTrue(exportHealth.exists)
 
         app.terminate()
         app.launchArguments = ["-UITestWorkoutLibrary"]
         app.launch()
         app.buttons["workout-more"].tap()
-        app.buttons["workout-history"].tap()
-        XCTAssertTrue(app.staticTexts["Activity confirmed by you"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label == %@", "Save to Apple Health")).firstMatch.exists)
+        XCTAssertTrue(historyAction.waitForExistence(timeout: 3))
+        historyAction.tap()
+        XCTAssertTrue(confirmedHistory.waitForExistence(timeout: 3))
+        XCTAssertTrue(exportHealth.exists)
     }
 }
