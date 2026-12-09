@@ -6,11 +6,15 @@ final class WorkoutSessionUITests: XCTestCase {
     @MainActor
     func testTrackedSessionPausesForInstructionsAndBackgroundThenPersistsOnlyAfterConfirmation() {
         let app = XCUIApplication()
+        XCUIDevice.shared.orientation = .portrait
         app.launchArguments = ["-UITestWorkoutLibrary", "-ResetWorkoutLibrary"]
         app.launchEnvironment["UITEST_LIBRARY_SUITE"] = "sessions-" + UUID().uuidString
         app.launch()
         XCTAssertTrue(app.staticTexts["Pop Power"].waitForExistence(timeout: 5))
-        app.staticTexts["Pop Power"].tap()
+        // Workout cards open details through their difficulty links.
+        let beginner = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Difficulty: Beginner")).firstMatch
+        XCTAssertTrue(beginner.waitForExistence(timeout: 5), app.debugDescription)
+        beginner.tap()
         let start = app.buttons["start-workout"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.tap()
