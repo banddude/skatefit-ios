@@ -2,11 +2,17 @@ import SwiftUI
 
 struct WorkoutFiltersView: View {
     @Binding var filters: WorkoutFilter
+    @EnvironmentObject private var contentManager: ContentManager
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             Form {
+                Section("Sort") {
+                    Picker("Order", selection: $filters.sortOrder) {
+                        ForEach(WorkoutSortOrder.allCases) { order in Text(order.rawValue).tag(order) }
+                    }
+                }
                 Section {
                     ForEach(WorkoutBodyPart.allCases) { bodyPart in
                         selectionRow(
@@ -41,6 +47,16 @@ struct WorkoutFiltersView: View {
                     Text("Training Goals")
                 } footer: {
                     Text("Show workouts for any selected goal. If you also choose body parts, workouts must match both groups.")
+                }
+                Section {
+                    Toggle("Bodyweight only", isOn: $filters.bodyweightOnly)
+                    ForEach(Set(contentManager.workoutContainers.flatMap(\.requiredEquipment)).sorted(), id: \.self) { equipment in
+                        selectionRow(equipment.capitalized, selected: filters.availableEquipment.contains(equipment), identifier: "equipment-\(equipment)") {
+                            if !filters.availableEquipment.insert(equipment).inserted { filters.availableEquipment.remove(equipment) }
+                        }.disabled(filters.bodyweightOnly)
+                    }
+                } header: { Text("Available Equipment") } footer: {
+                    Text("Select the equipment you have. Workouts requiring other equipment are hidden. Missing equipment information is not treated as bodyweight only.")
                 }
             }
             .navigationTitle("Filter Workouts")

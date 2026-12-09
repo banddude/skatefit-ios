@@ -2,19 +2,19 @@ import SwiftUI
 
 struct EquipmentOverviewView: View {
     private let cardData: [OnboardingCardData] = [
-        OnboardingCardData(icon: "circle.dashed", title: "Resistance Bands", description: "Light, medium, and heavy resistance", color: .mint, gesture: nil),
-        OnboardingCardData(icon: "dumbbell.fill", title: "Dumbbells", description: "5-20 lbs adjustable weights", color: .blue, gesture: nil),
-        OnboardingCardData(icon: "circle.fill", title: "Medicine Ball", description: "6-12 lbs for core work", color: .purple, gesture: nil),
-        OnboardingCardData(icon: "square.stack.3d.up", title: "Step/Box", description: "For step-ups and balance", color: .orange, gesture: nil)
+        OnboardingCardData(icon: "circle.dashed", title: "Resistance Bands", description: "Choose a band you can control; inspect it before use", color: .mint, gesture: nil),
+        OnboardingCardData(icon: "dumbbell.fill", title: "Dumbbells", description: "Use a load that allows controlled movement", color: .blue, gesture: nil),
+        OnboardingCardData(icon: "circle.fill", title: "Medicine Ball", description: "Use a comfortable size and load for the exercise", color: .purple, gesture: nil),
+        OnboardingCardData(icon: "square.stack.3d.up", title: "Step/Box", description: "Use a low, stable, non-slip platform", color: .orange, gesture: nil)
     ]
 
     var body: some View {
         OnboardingTemplateView(
             icon: "dumbbell.fill",
             title: "What You'll Need",
-            description: "Simple equipment you probably already have or can easily get.",
+            description: "Check each workout’s equipment list before you start.",
             cardData: cardData,
-            proTip: "Missing equipment? No worries! Every exercise has alternatives."
+            proTip: "Use the equipment filters. Skip a drill if you lack a suitable setup or a stated alternative."
         )
     }
 }

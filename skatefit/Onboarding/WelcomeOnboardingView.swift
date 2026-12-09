@@ -23,7 +23,7 @@ struct WelcomeOnboardingView: View {
                     .fontWeight(.semibold)
                     .foregroundColor(.accentColor)
                 
-                Text("Build the strength, balance and mobility you need to train like a skater and progress like a pro.")
+                Text("Explore general strength, balance, and mobility exercises with a skateboarding focus.")
                     .font(.body)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.secondary)
@@ -34,8 +34,8 @@ struct WelcomeOnboardingView: View {
             VStack(spacing: 12) {
                 FeatureCard(icon: "target", title: "Skate-Specific Training", description: "Exercises designed for skateboarding strength and balance", color: .mint)
                 FeatureCard(icon: "star.fill", title: "3 Difficulty Levels", description: "Progress from beginner to advanced at your own pace", color: .blue)
-                FeatureCard(icon: "play.rectangle.fill", title: "Follow-Along Videos", description: "Crystal clear demonstrations for every exercise", color: .purple)
-                FeatureCard(icon: "clock.fill", title: "Quick Sessions", description: "Get stronger in just 25-35 minutes", color: .orange)
+                FeatureCard(icon: "play.rectangle.fill", title: "Follow-Along Videos", description: "Replay short demonstrations and read the exercise guide", color: .purple)
+                FeatureCard(icon: "clock.fill", title: "Your Session, Your Pace", description: "Choose manageable targets and take the rests you need", color: .orange)
             }
             .padding(.horizontal, 20)
             

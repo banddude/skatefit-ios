@@ -16,10 +16,10 @@ struct WorkoutsView: View {
     }
 
     private var visibleWorkouts: [WorkoutContainer] {
-        contentManager.workoutContainers.filter { workout in
+        filters.sortOrder.apply(to: contentManager.workoutContainers.filter { workout in
             filters.matches(workout)
                 && (collection == .all || library.isFavorite(workout.libraryID))
-        }
+        })
     }
 
     var body: some View {
@@ -34,6 +34,10 @@ struct WorkoutsView: View {
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("workout-collection")
 
+                    if let message = contentManager.initializationError, !contentManager.workoutContainers.isEmpty {
+                        Label(message, systemImage: "wifi.exclamationmark")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                     if let message = library.recoveryMessage {
                         Label(message, systemImage: "exclamationmark.triangle")
                             .font(.subheadline)
@@ -84,22 +88,25 @@ struct WorkoutsView: View {
                     }
                     .accessibilityIdentifier("workout-playlists")
                 }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        showOnboarding = true
-                    } label: {
-                        Label("Workout guide", systemImage: "lightbulb")
-                    }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    NavigationLink { WorkoutDownloadsView() } label: {
+                        Label("Downloads", systemImage: "arrow.down.circle")
+                    }.accessibilityIdentifier("workout-downloads")
+                    Menu {
+                        NavigationLink { WorkoutSessionHistoryView() } label: {
+                            Label("Workout History", systemImage: "clock.arrow.circlepath")
+                        }.accessibilityIdentifier("workout-history")
+                        Button { showOnboarding = true } label: {
+                            Label("Workout Guide", systemImage: "lightbulb")
+                        }
+                        Link("Privacy Policy", destination: URL(string: "https://banddude.github.io/skate-fit-files/privacy.html")!)
+                    } label: { Label("More", systemImage: "ellipsis.circle") }
+                    .accessibilityIdentifier("workout-more")
                 }
             }
             .background(Color(.systemGroupedBackground))
             .refreshable {
-                await withCheckedContinuation { continuation in
-                    Task.detached {
-                        await contentManager.refreshContent()
-                        continuation.resume()
-                    }
-                }
+                await contentManager.refreshContent()
             }
             .scrollDismissesKeyboard(.interactively)
             .sheet(isPresented: $showFilters) {
@@ -508,13 +515,6 @@ struct WorkoutDifficultyCard: View {
         workout.exercises.count
     }
 
-    private var estimatedDuration: String {
-        let warmupCount = workout.exercises.filter { $0.section == "Warm-up" }.count
-        let mainCount = workout.exercises.filter { $0.section == "Main" }.count
-        let cooldownCount = workout.exercises.filter { $0.section == "Cool-down" }.count
-        let totalMinutes = (warmupCount * 2) + (mainCount * 3) + (cooldownCount * 2)
-        return "\(max(1, totalMinutes - 5))-\(max(1, totalMinutes + 5)) mins"
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -538,14 +538,7 @@ struct WorkoutDifficultyCard: View {
 
                 Spacer()
 
-                Label(estimatedDuration, systemImage: "clock")
-                    .font(.caption2.weight(.medium))
-                    .foregroundColor(.secondary)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 5)
-                    .background(Color(.tertiarySystemGroupedBackground))
-                    .clipShape(Capsule())
-                    .accessibilityElement(children: .combine)
+
             }
 
             HStack {
@@ -579,7 +572,8 @@ struct WorkoutDifficultyCard: View {
                     NavigationLink(destination: WorkoutDetailView(
                         workoutName: workout.name,
                         difficulty: difficulty,
-                        exercises: workout.exercises
+                        exercises: workout.exercises,
+                        workout: workout
                     )) {
                         VStack(spacing: 6) {
                             DifficultyBadge(difficulty: difficulty)
@@ -614,7 +608,7 @@ struct WorkoutDifficultyCard: View {
         switch difficulty {
         case .beginner: return "Light"
         case .intermediate: return "Moderate"
-        case .advanced: return "Intense"
+        case .advanced: return "Optional Progression"
         }
     }
 }
@@ -634,17 +628,17 @@ struct DifficultyTipsView: View {
                 VStack(spacing: 16) {
                     DifficultyTipRow(
                         difficulty: .beginner,
-                        description: "Perfect for getting started. Lower repetitions and lighter weights to build foundation and form."
+                        description: "Start with a manageable range and load. Use the exercise-specific instructions and stop before technique breaks down."
                     )
                     
                     DifficultyTipRow(
                         difficulty: .intermediate,
-                        description: "Step up your game. Moderate repetitions and medium weights to build strength and endurance."
+                        description: "Progress only when the beginner version is comfortable and controlled. Difficulty labels do not determine a safe weight."
                     )
                     
                     DifficultyTipRow(
                         difficulty: .advanced,
-                        description: "Challenge yourself. Higher repetitions and heavy weights for maximum gains and performance."
+                        description: "An optional progression for experienced users. More load, repetitions, or impact is not required for a useful session."
                     )
                 }
                 .padding()

@@ -153,6 +153,11 @@ struct WorkoutExercise: Identifiable, Codable {
     var targetMuscles: [String]? = nil
     var bodyParts: [String]? = nil
     var trainingGoals: [String]? = nil
+    var equipment: String? = nil
+    var exerciseType: String? = nil
+    var durationPerRep: String? = nil
+    var skateboardingBenefit: String? = nil
+    var safetyNotes: [String]? = nil
 
     enum CodingKeys: String, CodingKey {
         case section, move, description
@@ -163,6 +168,11 @@ struct WorkoutExercise: Identifiable, Codable {
         case targetMuscles = "target_muscles"
         case bodyParts = "body_parts"
         case trainingGoals = "training_goals"
+        case equipment
+        case exerciseType = "exercise_type"
+        case durationPerRep = "duration_per_rep"
+        case skateboardingBenefit = "skateboarding_benefit"
+        case safetyNotes = "safety_notes"
     }
     
     func instructions(for difficulty: WorkoutDifficulty) -> String {
@@ -173,6 +183,7 @@ struct WorkoutExercise: Identifiable, Codable {
         }
     }
     
+    @MainActor
     func getVideoURL() -> URL? {
         guard let videoFile = videoFile, !videoFile.isEmpty else { 
             print("⚠️ No video file specified for exercise: \(move)")
@@ -224,6 +235,11 @@ struct WorkoutContainer: Identifiable, Codable {
     var bodyParts: [String]? = nil
     var trainingGoals: [String]? = nil
 
+    var description: String? = nil
+    var contentRevision: Int? = nil
+    var guidance: [String]? = nil
+    var safetyNotes: [String]? = nil
+
     var id: String { libraryID }
 
     var libraryID: String {
@@ -240,7 +256,9 @@ struct WorkoutContainer: Identifiable, Codable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case name, icon, color, exercises
+        case name, icon, color, exercises, description, guidance
+        case contentRevision = "content_revision"
+        case safetyNotes = "safety_notes"
         case contentID = "id"
         case bodyParts = "body_parts"
         case trainingGoals = "training_goals"

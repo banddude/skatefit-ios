@@ -2,9 +2,9 @@ import SwiftUI
 
 struct DifficultyExplanationView: View {
     private let cardData: [OnboardingCardData] = [
-        OnboardingCardData(icon: nil, title: "Beginner", description: "Perfect for getting started. Lower repetitions and lighter weights to build foundation and form.", color: .mint, gesture: nil),
-        OnboardingCardData(icon: nil, title: "Intermediate", description: "Step up your game. Moderate repetitions and medium weights to build strength and endurance.", color: .blue, gesture: nil),
-        OnboardingCardData(icon: nil, title: "Advanced", description: "Challenge yourself. Higher repetitions and heavy weights for maximum gains and performance.", color: .purple, gesture: nil)
+        OnboardingCardData(icon: nil, title: "Beginner", description: "Start with comfortable range, control, and a manageable load. Follow each exercise’s guidance.", color: .mint, gesture: nil),
+        OnboardingCardData(icon: nil, title: "Intermediate", description: "Progress only when the beginner option feels controlled. A difficulty label does not set a safe weight.", color: .blue, gesture: nil),
+        OnboardingCardData(icon: nil, title: "Advanced", description: "Optional progressions for experienced users. More weight or impact is not required for a useful session.", color: .purple, gesture: nil)
     ]
 
     var body: some View {

@@ -4,6 +4,7 @@ import AVKit
 
 struct WorkoutVideoPlayerView: UIViewRepresentable {
     let player: AVPlayer?
+    var shouldPlay = true
     var onLongPress: () -> Void = {}
 
     func makeUIView(context: Context) -> UIView {
@@ -17,6 +18,7 @@ struct WorkoutVideoPlayerView: UIViewRepresentable {
         view.layer.addSublayer(playerLayer)
 
         context.coordinator.playerLayer = playerLayer
+        context.coordinator.shouldPlay = shouldPlay
         context.coordinator.attach(to: player)
         context.coordinator.onLongPress = onLongPress
         let gesture = UILongPressGestureRecognizer(
@@ -34,15 +36,21 @@ struct WorkoutVideoPlayerView: UIViewRepresentable {
 
     func updateUIView(_ uiView: UIView, context: Context) {
         context.coordinator.onLongPress = onLongPress
+        context.coordinator.shouldPlay = shouldPlay
         if context.coordinator.player !== player {
             context.coordinator.attach(to: player)
         }
+        context.coordinator.updatePlayback()
 
         if let playerLayer = context.coordinator.playerLayer {
             DispatchQueue.main.async {
                 playerLayer.frame = uiView.bounds
             }
         }
+    }
+
+    static func dismantleUIView(_ uiView: UIView, coordinator: Coordinator) {
+        coordinator.attach(to: nil)
     }
 
     func makeCoordinator() -> Coordinator {
@@ -53,6 +61,7 @@ struct WorkoutVideoPlayerView: UIViewRepresentable {
         var playerLayer: AVPlayerLayer?
         weak var player: AVPlayer?
         var onLongPress: () -> Void = {}
+        var shouldPlay = true
         private var endObserver: NSObjectProtocol?
 
         @objc func handleLongPress(_ gesture: UILongPressGestureRecognizer) {
@@ -73,6 +82,7 @@ struct WorkoutVideoPlayerView: UIViewRepresentable {
 
         func attach(to newPlayer: AVPlayer?) {
             guard player !== newPlayer else { return }
+            player?.pause()
 
             if let endObserver {
                 NotificationCenter.default.removeObserver(endObserver)
@@ -86,17 +96,23 @@ struct WorkoutVideoPlayerView: UIViewRepresentable {
 
             newPlayer.isMuted = true
             newPlayer.automaticallyWaitsToMinimizeStalling = false
-            newPlayer.play()
+            updatePlayback()
 
             endObserver = NotificationCenter.default.addObserver(
                 forName: .AVPlayerItemDidPlayToEndTime,
                 object: newPlayer.currentItem,
                 queue: .main
-            ) { [weak newPlayer] _ in
+            ) { [weak self, weak newPlayer] _ in
                 newPlayer?.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero) { _ in
+                    guard self?.shouldPlay == true, self?.player === newPlayer else { return }
                     newPlayer?.play()
                 }
             }
+        }
+
+        func updatePlayback() {
+            if shouldPlay { player?.play() }
+            else { player?.pause() }
         }
 
         deinit {

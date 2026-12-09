@@ -2,9 +2,9 @@ import SwiftUI
 
 struct VideoTutorialView: View {
     private let cardData: [OnboardingCardData] = [
-        OnboardingCardData(icon: "hand.draw", title: "Swipe Between Exercises (← →)", description: "Swipe left or right to move through your workout exercises", color: .blue, gesture: nil),
-        OnboardingCardData(icon: "hand.tap.fill", title: "Long Press for Details (HOLD)", description: "Long press on the video to see detailed exercise instructions", color: .purple, gesture: nil),
-        OnboardingCardData(icon: "arrow.down.circle.fill", title: "Swipe Down to Exit (↓)", description: "Swipe down to leave your workout and return to the main screen", color: .orange, gesture: nil)
+        OnboardingCardData(icon: "hand.draw", title: "Browse Exercises", description: "Swipe left or right between exercises. Opening an individual exercise is a preview and does not record a workout.", color: .blue, gesture: nil),
+        OnboardingCardData(icon: "hand.tap.fill", title: "Read the Instructions", description: "Tap Exercise Instructions or long press the video for form guidance. A tracked session pauses while you read; tap Resume when you are ready to train.", color: .purple, gesture: nil),
+        OnboardingCardData(icon: "checkmark.circle.fill", title: "Save or Close", description: "Choose Start Workout to track active time, then Finish and Save Workout to confirm it. Swipe down or Close to leave: previews close immediately, while tracked sessions ask whether to discard. You return to workout details.", color: .orange, gesture: nil)
     ]
 
     var body: some View {
