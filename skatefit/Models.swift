@@ -150,13 +150,19 @@ struct WorkoutExercise: Identifiable, Codable {
     var beginner: String
     var intermediate: String
     var advanced: String
-    
+    var targetMuscles: [String]? = nil
+    var bodyParts: [String]? = nil
+    var trainingGoals: [String]? = nil
+
     enum CodingKeys: String, CodingKey {
         case section, move, description
         case detailedDescription = "detailed_description"
         case jsonFile = "json_file"
         case videoFile = "video_file"
         case beginner, intermediate, advanced
+        case targetMuscles = "target_muscles"
+        case bodyParts = "body_parts"
+        case trainingGoals = "training_goals"
     }
     
     func instructions(for difficulty: WorkoutDifficulty) -> String {
@@ -210,14 +216,34 @@ enum ExerciseGuideFormatter {
 
 // MARK: - Workout Container Model
 struct WorkoutContainer: Identifiable, Codable {
-    let id = UUID()
     var name: String
     var icon: String?
     var color: String?
     var exercises: [WorkoutExercise]
-    
+    var contentID: String? = nil
+    var bodyParts: [String]? = nil
+    var trainingGoals: [String]? = nil
+
+    var id: String { libraryID }
+
+    var libraryID: String {
+        if let contentID = contentID?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !contentID.isEmpty {
+            return "id:\(contentID)"
+        }
+        let normalizedName = name
+            .precomposedStringWithCanonicalMapping
+            .split(whereSeparator: { $0.isWhitespace })
+            .joined(separator: " ")
+            .lowercased(with: Locale(identifier: "en_US_POSIX"))
+        return "name:\(normalizedName)"
+    }
+
     enum CodingKeys: String, CodingKey {
         case name, icon, color, exercises
+        case contentID = "id"
+        case bodyParts = "body_parts"
+        case trainingGoals = "training_goals"
     }
     
     // Helper computed properties for SwiftUI
